@@ -1,0 +1,1 @@
+Stop playback. The position is saved, so audio_resume can pick it up later.

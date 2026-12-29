@@ -1,0 +1,10 @@
+{
+  "plugin_display_name": {
+    "de": "Judaica",
+    "en": "Judaica"
+  },
+  "plugin_description": {
+    "de": "Schlägt Stellen aus der jüdischen Literatur genau nach, etwa Berakhot 3, Pirkei Avot 1,1 oder Rashi zu Genesis 1,1, und sucht sonst thematisch in Tanach, Talmud, Mischna, Midrasch, Halacha und den klassischen Torakommentaren. Verfügbar nur, wenn die Quelltexte unter data/documents/judaica liegen.",
+    "en": "Looks up passages of Jewish literature exactly, such as Berakhot 3, Pirkei Avot 1,1 or Rashi on Genesis 1,1, and otherwise searches by topic in Tanakh, Talmud, Mishnah, Midrash, Halakha and the classic Torah commentaries. Available only if the source texts are in data/documents/judaica."
+  }
+}

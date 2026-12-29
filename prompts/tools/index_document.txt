@@ -1,0 +1,1 @@
+Index a document from the documents directory, so search_documents finds it. Documents uploaded here are indexed by themselves; files written by agents are not, index them only when they are meant to be found later. Supported formats: PDF, TXT, MD, CSV, DOCX, XLSX, PPTX, ODT, ODS, ODP.

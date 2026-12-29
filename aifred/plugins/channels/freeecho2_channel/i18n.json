@@ -1,0 +1,242 @@
+{
+  "plugin_display_name": {
+    "de": "FreeEcho.2",
+    "en": "FreeEcho.2"
+  },
+  "plugin_description": {
+    "de": "Verbindet FreeEcho.2-Sprachterminals (umgebaute Echo Dots) mit AIfred: Das Wake-Word startet die Aufnahme, die Sprache wird erkannt und AIfred antwortet gesprochen. Stopp, Pause und Weiter gehen per Sprachbefehl. AIfred kann auf Anfrage Ansagen in einzelnen oder allen verbundenen Räumen sprechen. Nötig: Port, Auth-Token und Haushaltssprache.",
+    "en": "Connects FreeEcho.2 voice terminals (modified Echo Dots) to AIfred: the wake word starts the recording, speech is recognised and AIfred answers aloud. Stop, pause and resume work by voice command. On request AIfred can speak announcements in single or all connected rooms. Required: port, auth token and household language."
+  },
+  "freeecho2_cred_port": {
+    "de": "WebSocket Port",
+    "en": "WebSocket Port"
+  },
+  "freeecho2_cred_auth_token": {
+    "de": "Auth-Token (leer = gespeichertes behalten)",
+    "en": "Auth token (empty = keep stored)"
+  },
+  "freeecho2_cred_auth_required": {
+    "de": "Authentifizierung (Off = offener Server!)",
+    "en": "Authentication (Off = open server!)"
+  },
+  "freeecho2_cred_language": {
+    "de": "Haushaltssprache (STT + Ansagen)",
+    "en": "Household language (STT + announcements)"
+  },
+  "freeecho2_cred_notification_start_tone": {
+    "de": "Ding vor Ansagen anfordern (Ton legt der Puck fest)",
+    "en": "Request the start tone (ding) before announcements (the puck decides which sound)"
+  },
+  "freeecho2_cred_notification_end_tone": {
+    "de": "Dong nach Ansagen anfordern (Ton legt der Puck fest)",
+    "en": "Request the end tone (dong) after announcements (the puck decides which sound)"
+  },
+  "freeecho2_cred_intercom_reply_minutes": {
+    "de": "Durchsage: „Antwort“ gilt so lange (Minuten)",
+    "en": "Intercom: \"reply\" works for this long (minutes)"
+  },
+  "freeecho2_cred_intercom_playback": {
+    "de": "Durchsage im Zielraum abspielen als",
+    "en": "Play an intercom message in the target room as"
+  },
+  "freeecho2_intercom_playback_recording": {
+    "de": "Aufnahme (die eigene Stimme des Sprechers)",
+    "en": "Recording (the speaker's own voice)"
+  },
+  "freeecho2_intercom_playback_voice": {
+    "de": "Text, gelesen mit der Stimme „Ansagen“ (Seite Audio)",
+    "en": "Text, read in the \"Announcements\" voice (Audio page)"
+  },
+  "freeecho2_cred_intercom_room_similarity": {
+    "de": "Durchsage: Mindest-Ähnlichkeit des Raumnamens (0 bis 1)",
+    "en": "Intercom: minimum similarity of the spoken room name (0 to 1)"
+  },
+  "freeecho2_voice_routes": {
+    "de": "Sprach-Weichen",
+    "en": "Voice routes"
+  },
+  "freeecho2_voice_routes_hint": {
+    "de": "Eine Sprach-Weiche leitet ein Wake-Wort an einen anderen Dienst um: Steht der Agentenname, den der Puck beim Wake-Wort meldet, in der Spalte Name (Agent am Puck), geht die Äußerung an die Adresse der Zeile statt an AIfred, und der Austausch landet je Raum in einem eigenen Chat, der nach dem Dienst heißt (Spalte Dienst: der lesbare Name des Ziels, z. B. Agent-Orc). Das Wake-Wort selbst stellst du am Puck ein. Die Token-Datei enthält das Zugangs-Token des Dienstes, das Zeitlimit gilt in Sekunden. Gespeichert wird in der Datei voice_routes.json dieses Rechners; die Änderung gilt ab der nächsten Äußerung. Was der Dienst zurückspricht, liest die Stimme „Ansagen“ auf der Seite Audio.",
+    "en": "A voice route sends a wake word to another service: when the agent name the puck reports with the wake word is in the Name (agent on the puck) column, the utterance goes to that row's address instead of to AIfred, and the exchange lands in its own chat per room, titled after the service (Service column: the readable name of the target, e.g. Agent-Orc). You set the wake word itself on the puck. The token file holds the service's access token, the timeout is in seconds. It is stored in this machine's voice_routes.json; a change applies from the next utterance. What the service speaks back is read by the voice \"Announcements\" on the Audio page."
+  },
+  "freeecho2_voice_route_label": {
+    "de": "Dienst",
+    "en": "Service"
+  },
+  "freeecho2_voice_route_name": {
+    "de": "Name (Agent am Puck)",
+    "en": "Name (agent on the puck)"
+  },
+  "freeecho2_voice_route_url": {
+    "de": "Adresse",
+    "en": "URL"
+  },
+  "freeecho2_voice_route_token_file": {
+    "de": "Token-Datei",
+    "en": "Token file"
+  },
+  "freeecho2_voice_route_timeout": {
+    "de": "Zeitlimit (s)",
+    "en": "Timeout (s)"
+  },
+  "freeecho2_devices": {
+    "de": "Verbundene Pucks",
+    "en": "Connected pucks"
+  },
+  "freeecho2_devices_hint": {
+    "de": "Die Pucks, die gerade mit AIfred verbunden sind. „Runde läuft“ heißt: Für diesen Puck wird gerade eine Äußerung verarbeitet (Spracherkennung, Antwort oder Vorlesen). „Version“ ist die Versionsnummer seiner Firmware („1.0+3“ heißt: drei Commits nach Version 1.0), „Commit“ der Commit, aus dem sie gebaut ist, „Firmware vom“ dessen Datum; „Firmware geändert: ja“ heißt, sie wurde mit nicht eingecheckten Änderungen gebaut und entspricht nicht genau dem Commit.",
+    "en": "The pucks connected to AIfred right now. \"Round running\" means an utterance of this puck is being processed (speech recognition, answer or reading aloud). \"Version\" is its firmware's version number (\"1.0+3\" means three commits after version 1.0), \"Commit\" the commit it was built from, \"Firmware of\" that commit's date; \"Firmware modified: yes\" means it was built with uncommitted changes and is not exactly that commit."
+  },
+  "freeecho2_devices_empty": {
+    "de": "Zurzeit ist kein Puck verbunden.",
+    "en": "No puck is connected at the moment."
+  },
+  "freeecho2_device_room": {
+    "de": "Raum",
+    "en": "Room"
+  },
+  "freeecho2_device_address": {
+    "de": "IP-Adresse",
+    "en": "IP address"
+  },
+  "freeecho2_device_since": {
+    "de": "Verbunden seit",
+    "en": "Connected since"
+  },
+  "freeecho2_device_busy": {
+    "de": "Runde läuft",
+    "en": "Round running"
+  },
+  "freeecho2_device_firmware_version": {
+    "de": "Version",
+    "en": "Version"
+  },
+  "freeecho2_device_firmware": {
+    "de": "Commit",
+    "en": "Commit"
+  },
+  "freeecho2_device_firmware_date": {
+    "de": "Firmware vom",
+    "en": "Firmware of"
+  },
+  "freeecho2_device_firmware_modified": {
+    "de": "Firmware geändert",
+    "en": "Firmware modified"
+  },
+  "error_no_echo_room": {
+    "de": "Einen verbundenen FreeEcho.2-Raum „{room}“ gibt es nicht.",
+    "en": "There is no connected FreeEcho.2 room “{room}”."
+  },
+  "error_unknown_voice_route": {
+    "de": "Eine Sprach-Weiche „{route}“ gibt es nicht.",
+    "en": "There is no voice route “{route}”."
+  },
+  "error_voice_route_name_invalid": {
+    "de": "Der Name einer Sprach-Weiche darf nicht leer sein und keine Leerzeichen am Anfang oder Ende haben.",
+    "en": "A voice route's name must not be empty or start or end with a space."
+  },
+  "error_voice_route_name_reserved": {
+    "de": "„{route}“ ist der Agentenname der Durchsagen und kann keine Sprach-Weiche sein.",
+    "en": "“{route}” is the agent name of intercom messages and cannot be a voice route."
+  },
+  "error_voice_route_name_duplicate": {
+    "de": "Der Name „{route}“ kommt bei den Sprach-Weichen mehrfach vor.",
+    "en": "The name “{route}” appears more than once among the voice routes."
+  },
+  "error_voice_route_missing_keys": {
+    "de": "Sprach-Weiche „{route}“: Es fehlen {keys}.",
+    "en": "Voice route “{route}”: {keys} missing."
+  },
+  "error_voice_route_label": {
+    "de": "Sprach-Weiche „{route}“: Der Dienst muss einen Namen haben, ohne Leerzeichen am Anfang oder Ende.",
+    "en": "Voice route “{route}”: the service needs a name, without a space at its start or end."
+  },
+  "error_voice_route_url": {
+    "de": "Sprach-Weiche „{route}“: Die Adresse muss mit http:// oder https:// beginnen und einen Rechner nennen.",
+    "en": "Voice route “{route}”: the address must start with http:// or https:// and name a host."
+  },
+  "error_voice_route_token_file": {
+    "de": "Sprach-Weiche „{route}“: Die Token-Datei fehlt.",
+    "en": "Voice route “{route}”: the token file is missing."
+  },
+  "error_voice_route_timeout": {
+    "de": "Sprach-Weiche „{route}“: Das Zeitlimit muss eine Zahl größer als 0 sein.",
+    "en": "Voice route “{route}”: the timeout must be a number greater than 0."
+  },
+  "channel_label_intercom": {
+    "de": "Durchsagen",
+    "en": "Intercom"
+  },
+  "voice_route_outcome_asked": {
+    "de": "Rückfrage: an {agent}?",
+    "en": "asking back: to {agent}?"
+  },
+  "voice_route_outcome_sent": {
+    "de": "gesendet an {agent}",
+    "en": "sent to {agent}"
+  },
+  "voice_route_outcome_discarded": {
+    "de": "verworfen",
+    "en": "discarded"
+  },
+  "voice_route_outcome_which_agent": {
+    "de": "fragt, an welchen Agenten",
+    "en": "asking which agent"
+  },
+  "voice_route_outcome_no_agent": {
+    "de": "kein Agent erkannt",
+    "en": "no agent recognized"
+  },
+  "voice_route_outcome_failed": {
+    "de": "Weiterleitung fehlgeschlagen: {reason}",
+    "en": "forwarding failed: {reason}"
+  },
+  "intercom_word_all": {
+    "de": "alle",
+    "en": "all"
+  },
+  "intercom_word_reply": {
+    "de": "Antwort",
+    "en": "reply"
+  },
+  "intercom_filler_words": {
+    "de": "an",
+    "en": "to"
+  },
+  "intercom_sent_to": {
+    "de": "an {room} gesendet",
+    "en": "sent to {room}"
+  },
+  "intercom_sent_to_all": {
+    "de": "an alle gesendet",
+    "en": "sent to all"
+  },
+  "intercom_sent_to_all_except": {
+    "de": "an alle gesendet, {rooms} nicht erreichbar",
+    "en": "sent to all, {rooms} not reachable"
+  },
+  "intercom_spoken": {
+    "de": "Durchsage aus {room}: {message}",
+    "en": "Announcement from {room}: {message}"
+  },
+  "intercom_unreachable": {
+    "de": "{rooms} nicht erreichbar",
+    "en": "{rooms} not reachable"
+  },
+  "intercom_room_not_found": {
+    "de": "Raum {heard} nicht gefunden",
+    "en": "Room {heard} not found"
+  },
+  "intercom_nothing_to_answer": {
+    "de": "Es gibt nichts zu beantworten",
+    "en": "There is nothing to answer"
+  },
+  "intercom_no_other_room": {
+    "de": "Kein anderer Raum bekannt",
+    "en": "No other room known"
+  },
+  "error_announcement_not_delivered": {
+    "de": "Die Ansage ließ sich nicht zustellen.",
+    "en": "The announcement could not be delivered."
+  }
+}

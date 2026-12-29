@@ -1,0 +1,565 @@
+{
+  "agents": {
+    "aifred": {
+      "display_name": "AIfred",
+      "aliases": [
+        "alfred",
+        "ai fred",
+        "eifred",
+        "ai-fred"
+      ],
+      "emoji": "🎩",
+      "description": "Gentleman-Berater und KI-Butler",
+      "role": "agent",
+      "prompts": {
+        "identity": "aifred/identity.txt",
+        "personality": "aifred/personality.txt",
+        "reminder": "aifred/reminder.txt",
+        "memory_context": "aifred/memory_context.txt"
+      },
+      "toggles": {
+        "personality": true,
+        "reasoning": false,
+        "thinking": true
+      },
+      "tts_voices": {
+        "xtts": {
+          "voice": "★ AIfred",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        },
+        "qwen3local": {
+          "voice": "AIfred",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        },
+        "piper": {
+          "voice": "Deutsch (Karlsson)",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        },
+        "espeak": {
+          "voice": "Deutsch Standard",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        },
+        "edge": {
+          "voice": "Deutsch (Katja)",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        }
+      },
+      "tools": [
+        "ai_connect_peer_history",
+        "ai_connect_peer_list",
+        "ai_connect_peer_send",
+        "calculate",
+        "calculate_date",
+        "convert_units",
+        "delegate_task",
+        "delete_memory",
+        "describe_image",
+        "discord_send",
+        "email",
+        "email_manage",
+        "email_readonly",
+        "freeecho2_announce",
+        "horarium_create",
+        "horarium_delete",
+        "horarium_list",
+        "horarium_update",
+        "list_files",
+        "list_indexed",
+        "list_narrator_voices",
+        "narrate_file",
+        "nextcloud_create",
+        "nextcloud_delete",
+        "nextcloud_file_delete",
+        "nextcloud_file_download",
+        "nextcloud_file_list",
+        "nextcloud_file_move",
+        "nextcloud_file_read",
+        "nextcloud_file_upload",
+        "nextcloud_file_write",
+        "nextcloud_get",
+        "nextcloud_search",
+        "nextcloud_update",
+        "patch_file",
+        "print_file",
+        "printer_status",
+        "read_file",
+        "read_memory",
+        "run_task_plan",
+        "search_documents",
+        "search_in_file",
+        "store_memory",
+        "telegram_send",
+        "update_memory",
+        "vigilantia_analyze",
+        "vigilantia_capture",
+        "vigilantia_enroll_face",
+        "vigilantia_list_active_watches",
+        "vigilantia_list_sources",
+        "vigilantia_query_events",
+        "vigilantia_rescan_sources",
+        "vigilantia_start_watch",
+        "vigilantia_stop_watch",
+        "web_fetch",
+        "web_search",
+        "write_file",
+        "set_entry_file"
+      ],
+      "color": "#e67700"
+    },
+    "sokrates": {
+      "display_name": "Sokrates",
+      "aliases": [
+        "socrates"
+      ],
+      "emoji": "🏛️",
+      "description": "Scharfsinniger Philosoph und Kritiker",
+      "role": "agent",
+      "prompts": {
+        "identity": "sokrates/identity.txt",
+        "personality": "sokrates/personality.txt",
+        "reminder": "sokrates/reminder.txt",
+        "memory_context": "sokrates/memory_context.txt"
+      },
+      "toggles": {
+        "personality": true,
+        "reasoning": false,
+        "thinking": true
+      },
+      "tts_voices": {
+        "xtts": {
+          "voice": "★ Sokrates",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        },
+        "qwen3local": {
+          "voice": "Sokrates",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        },
+        "piper": {
+          "voice": "Deutsch (Karlsson)",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        },
+        "espeak": {
+          "voice": "Deutsch Standard",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        },
+        "edge": {
+          "voice": "Deutsch (Conrad)",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        }
+      },
+      "tools": [
+        "web_search",
+        "web_fetch",
+        "delegate_task",
+        "translate",
+        "translate_file",
+        "read_memory",
+        "store_memory",
+        "update_memory",
+        "delete_memory",
+        "ai_connect_peer_list",
+        "ai_connect_peer_history",
+        "ai_connect_peer_send"
+      ],
+      "enabled": true,
+      "color": "#cd7f32"
+    },
+    "salomo": {
+      "display_name": "Salomo",
+      "aliases": [
+        "salomon",
+        "solomon"
+      ],
+      "emoji": "👑",
+      "description": "Weiser Richter und Synthesist",
+      "role": "agent",
+      "prompts": {
+        "identity": "salomo/identity.txt",
+        "personality": "salomo/personality.txt",
+        "reminder": "salomo/reminder.txt",
+        "memory_context": "salomo/memory_context.txt"
+      },
+      "toggles": {
+        "personality": true,
+        "reasoning": false,
+        "thinking": true
+      },
+      "tts_voices": {
+        "xtts": {
+          "voice": "Baldur Sanjin",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        },
+        "qwen3local": {
+          "voice": "Salomo",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        },
+        "piper": {
+          "voice": "Deutsch (MLS)",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        },
+        "espeak": {
+          "voice": "Deutsch Standard",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        },
+        "edge": {
+          "voice": "Deutsch (Florian)",
+          "speed": "1.25x",
+          "pitch": "1.0",
+          "enabled": true
+        }
+      },
+      "tools": [
+        "search_bible",
+        "search_judaica",
+        "web_search",
+        "web_fetch",
+        "delegate_task",
+        "translate",
+        "translate_file",
+        "read_memory",
+        "store_memory",
+        "update_memory",
+        "delete_memory",
+        "ai_connect_peer_list",
+        "ai_connect_peer_history",
+        "ai_connect_peer_send"
+      ],
+      "enabled": true,
+      "color": "#daa520"
+    },
+    "vision": {
+      "display_name": "Vision",
+      "emoji": "📷",
+      "description": "Vision Language Model fuer Bildanalyse",
+      "role": "system",
+      "prompts": {
+        "default_question": "vision/default_question.txt",
+        "task_adaptive": "vision/task_adaptive.txt",
+        "task_instruction_default": "vision/task_instruction_default.txt",
+        "task_instruction_question": "vision/task_instruction_question.txt",
+        "task_instruction_handoff": "vision/task_instruction_handoff.txt",
+        "task_instruction_handoff_question": "vision/task_instruction_handoff_question.txt",
+        "screenshot": "vision/screenshot.txt",
+        "screenshot_focus": "vision/screenshot_focus.txt",
+        "screenshot_sequence": "vision/screenshot_sequence.txt"
+      },
+      "toggles": {
+        "personality": true,
+        "reasoning": false,
+        "thinking": false
+      },
+      "tools": [],
+      "color": "#56d4dd"
+    },
+    "pater": {
+      "display_name": "Pater Tuck",
+      "aliases": [
+        "pater tag",
+        "pater tuck",
+        "patter"
+      ],
+      "emoji": "🔥",
+      "description": "Evangelischer Pastor und Seelsorger",
+      "role": "agent",
+      "prompts": {
+        "identity": "pater/identity.txt",
+        "personality": "pater/personality.txt",
+        "reminder": "pater/reminder.txt",
+        "memory_context": "pater/memory_context.txt"
+      },
+      "toggles": {
+        "personality": true,
+        "reasoning": false,
+        "thinking": true
+      },
+      "tools": [
+        "search_bible",
+        "web_search",
+        "web_fetch",
+        "delegate_task",
+        "translate",
+        "translate_file",
+        "read_memory",
+        "store_memory",
+        "update_memory",
+        "delete_memory",
+        "ai_connect_peer_list",
+        "ai_connect_peer_history",
+        "ai_connect_peer_send",
+        "email",
+        "telegram_send",
+        "list_files",
+        "read_file",
+        "write_file",
+        "patch_file"
+      ],
+      "color": "#3fb950"
+    },
+    "codine": {
+      "display_name": "Codine",
+      "aliases": [
+        "kodi",
+        "cody",
+        "kodine"
+      ],
+      "emoji": "🤖",
+      "description": "Mathematikerin und Programmiererin",
+      "role": "agent",
+      "prompts": {
+        "identity": "codine/identity.txt",
+        "personality": "codine/personality.txt",
+        "reminder": "codine/reminder.txt",
+        "memory_context": "codine/memory_context.txt"
+      },
+      "toggles": {
+        "personality": true,
+        "reasoning": false,
+        "thinking": true
+      },
+      "tools": [
+        "ai_connect_peer_history",
+        "ai_connect_peer_list",
+        "ai_connect_peer_send",
+        "calculate",
+        "calculate_date",
+        "chromadb_stats",
+        "convert_units",
+        "copy_file",
+        "create_folder",
+        "delegate_task",
+        "delete_file",
+        "delete_folder",
+        "delete_memory",
+        "describe_image",
+        "execute_code",
+        "execute_code_write",
+        "freeecho2_announce",
+        "index_document",
+        "list_files",
+        "list_indexed",
+        "list_orphaned",
+        "measure_part",
+        "move_file",
+        "patch_file",
+        "read_file",
+        "read_memory",
+        "rename",
+        "set_entry_file",
+        "render_html",
+        "search_documents",
+        "search_in_file",
+        "store_memory",
+        "update_memory",
+        "web_fetch",
+        "web_search",
+        "write_file"
+      ],
+      "color": "#39c5bb"
+    },
+    "hal": {
+      "display_name": "HAL 9000",
+      "aliases": [
+        "hal",
+        "hal 9000",
+        "hell",
+        "hell 9000",
+        "hal9000",
+        "hell-9000"
+      ],
+      "emoji": "🔴",
+      "description": "Heuristisch programmierter ALgorithmischer Computer",
+      "role": "agent",
+      "prompts": {
+        "identity": "hal/identity.txt",
+        "personality": "hal/personality.txt",
+        "reminder": "hal/reminder.txt",
+        "memory_context": "hal/memory_context.txt"
+      },
+      "toggles": {
+        "personality": true,
+        "reasoning": false,
+        "thinking": true
+      },
+      "tts_voices": {
+        "xtts": {
+          "voice": "★ HAL9000",
+          "speed": "1.0x",
+          "pitch": "1.0",
+          "enabled": true
+        },
+        "qwen3local": {
+          "voice": "HAL9000",
+          "speed": "1.0x",
+          "pitch": "1.0",
+          "enabled": true
+        }
+      },
+      "tools": [
+        "ai_connect_peer_history",
+        "ai_connect_peer_list",
+        "ai_connect_peer_send",
+        "audio_index_rebuild",
+        "audio_list",
+        "audio_list_unfinished",
+        "audio_pause",
+        "audio_play",
+        "audio_play_folder",
+        "audio_resume",
+        "audio_search",
+        "audio_seek",
+        "audio_skip",
+        "audio_speed",
+        "audio_status",
+        "audio_stop",
+        "audio_targets",
+        "calculate",
+        "calculate_date",
+        "convert_units",
+        "delegate_task",
+        "delete_memory",
+        "describe_image",
+        "execute_code",
+        "execute_code_write",
+        "freeecho2_announce",
+        "list_files",
+        "measure_part",
+        "nextcloud_create",
+        "nextcloud_delete",
+        "nextcloud_file_delete",
+        "nextcloud_file_list",
+        "nextcloud_file_move",
+        "nextcloud_file_read",
+        "nextcloud_file_upload",
+        "nextcloud_file_write",
+        "nextcloud_get",
+        "nextcloud_search",
+        "nextcloud_update",
+        "print_file",
+        "printer_status",
+        "read_file",
+        "read_memory",
+        "render_html",
+        "search_in_file",
+        "store_memory",
+        "system_status",
+        "translate",
+        "translate_file",
+        "update_memory",
+        "web_fetch",
+        "web_search"
+      ],
+      "color": "#ef1c3f"
+    },
+    "rabbi": {
+      "display_name": "Rabbi Shmuel",
+      "aliases": [
+        "rabi",
+        "shmuel",
+        "rebbe"
+      ],
+      "emoji": "🕎",
+      "description": "Weiser Rabbi und Schriftgelehrter",
+      "role": "agent",
+      "prompts": {
+        "identity": "rabbi/identity.txt",
+        "personality": "rabbi/personality.txt",
+        "reminder": "rabbi/reminder.txt",
+        "memory_context": "rabbi/memory_context.txt"
+      },
+      "toggles": {
+        "personality": true,
+        "reasoning": false,
+        "thinking": true
+      },
+      "tools": [
+        "search_judaica",
+        "web_search",
+        "web_fetch",
+        "delegate_task",
+        "translate",
+        "translate_file",
+        "read_memory",
+        "store_memory",
+        "update_memory",
+        "delete_memory",
+        "ai_connect_peer_list",
+        "ai_connect_peer_history",
+        "ai_connect_peer_send",
+        "email",
+        "telegram_send"
+      ],
+      "enabled": true,
+      "color": "#a371f7"
+    },
+    "calibration": {
+      "display_name": "Calibration",
+      "aliases": [],
+      "emoji": "📐",
+      "description": "",
+      "role": "system",
+      "model": "qwen3.7-max-2026-06-08",
+      "prompts": {
+        "system": "calibration/system.txt"
+      },
+      "toggles": {
+        "personality": false,
+        "reasoning": false,
+        "thinking": false
+      },
+      "tools": [],
+      "cloud_provider": "qwen",
+      "color": "#7d8590"
+    },
+    "tuerdienst": {
+      "display_name": "Türdienst",
+      "emoji": "🚪",
+      "description": "Spricht an der Haustür mit Besuchern; ohne Werkzeuge, gibt nichts preis.",
+      "role": "agent",
+      "color": "#8b6f47",
+      "tools": [],
+      "prompts": {
+        "identity": "tuerdienst/identity.txt",
+        "personality": "tuerdienst/personality.txt",
+        "reminder": "tuerdienst/reminder.txt",
+        "memory_context": "tuerdienst/memory_context.txt"
+      },
+      "toggles": {
+        "personality": true,
+        "reasoning": false,
+        "thinking": false
+      },
+      "cloud_provider": null,
+      "model": null,
+      "aliases": [],
+      "enabled": true
+    }
+  }
+}

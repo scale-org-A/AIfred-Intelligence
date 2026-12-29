@@ -1,0 +1,1 @@
+Google Drive: you have access ONLY to the agent folder and its subfolders — everything outside is closed to you, the tools refuse it. Without folder_id/parent_id the agent folder itself is meant.

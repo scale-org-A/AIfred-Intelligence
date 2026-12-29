@@ -1,0 +1,1 @@
+Google Drive: Du hast NUR Zugriff auf den Agenten-Ordner und seine Unterordner — alles außerhalb ist für dich gesperrt, die Werkzeuge lehnen es ab. Ohne folder_id/parent_id gilt der Agenten-Ordner selbst.

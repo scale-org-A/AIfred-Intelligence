@@ -1,0 +1,1 @@
+Read ONE EPIM entry with all details: an appointment, a contact, or a note with the text of all its tabs. Use the ID from epim_search.

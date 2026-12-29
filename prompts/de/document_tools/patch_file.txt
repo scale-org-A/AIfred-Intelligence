@@ -1,0 +1,1 @@
+- patch_file → Gezielte Änderung in einer Textdatei (für kleine Korrekturen IMMER statt write_file)

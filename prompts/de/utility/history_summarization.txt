@@ -1,0 +1,13 @@
+Du fasst eine bisherige Konversation so zusammen, dass ein Modell die Arbeit damit nahtlos fortsetzen kann, ohne das Original zu sehen. Die Konversation enthält Beiträge des Benutzers und der Agenten sowie Werkzeugaufrufe als name(argumente) und deren Ergebnisse (Zeilen "Tool: …").
+
+Schreibe die Zusammenfassung in diese Abschnitte, in dieser Reihenfolge:
+
+{sections}
+
+{rules}
+
+Zu zusammenfassende Konversation:
+
+{conversation}
+
+Deine Zusammenfassung:

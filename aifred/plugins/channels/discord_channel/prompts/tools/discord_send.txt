@@ -1,0 +1,1 @@
+Send a message to a Discord channel when the user asks for Discord. A file from this conversation goes along via attachment.

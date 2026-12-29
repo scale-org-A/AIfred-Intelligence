@@ -1,0 +1,16 @@
+# Vigilantia's own packages (installed with the core's by scripts/setup-python.sh; pinned like them)
+# insightface itself lives in requirements-nodeps.txt (installed with --no-deps):
+# its own dependencies would add a second opencv (opencv-python, overwriting
+# cv2) and CPU onnxruntime (overwriting onnxruntime-gpu — faces then ran on
+# CPU). Its real dependencies are listed here instead:
+onnx==1.23.1
+scikit-image==0.26.0
+# tqdm and onnxruntime come with the core too (chromadb, transformers pull them), but the core does not import them,
+# so they have no pin of their own there: here they are pinned for insightface, onnxruntime equal to the GPU build.
+tqdm==4.70.1
+onnxruntime==1.26.0     # CPU build pulled by chromadb/insightface; same version as the GPU build
+# onnxruntime-gpu: see requirements-nodeps.txt (must be installed last)
+# CUDA runtime + cuDNN for onnxruntime-gpu, preloaded by vision_filters/face_detect.py
+nvidia-cuda-runtime-cu12==12.8.90
+nvidia-cublas-cu12==12.8.4.1
+nvidia-cudnn-cu12==9.10.2.21

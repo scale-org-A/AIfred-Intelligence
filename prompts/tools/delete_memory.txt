@@ -1,0 +1,1 @@
+Delete an entry from your long-term memory permanently, referenced by the ID shown in brackets in your memory context.

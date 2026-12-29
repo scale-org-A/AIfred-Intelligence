@@ -1,0 +1,37 @@
+// Which answers of a chat are still unread, and where the "read up to here" line stands. The server keeps the mark per
+// session (read_until: the timestamp of the last bubble read); it only moves forward. Timestamps are ISO strings, which
+// compare as text.
+import type { ChatEntry } from "../api/types";
+
+// Only an answer can be unread: the user's own messages never are.
+export function isUnread(entry: ChatEntry, readUntil: string): boolean {
+  return entry.role === "assistant" && entry.timestamp > readUntil;
+}
+
+export function unreadCount(history: ChatEntry[], readUntil: string): number {
+  return history.filter((entry) => isUnread(entry, readUntil)).length;
+}
+
+// The line stands directly above the first unread answer: the index of that entry, null when nothing is unread (no
+// line). Not above its question: a job's question can be very long, and the line is where "N new" and opening the chat
+// jump to, so the question would have to be scrolled through to reach the answer (Peuqui 23.11.2026).
+export function lineBeforeIndex(history: ChatEntry[], readUntil: string): number | null {
+  const firstUnread = history.findIndex((entry) => isUnread(entry, readUntil));
+  return firstUnread < 0 ? null : firstUnread;
+}
+
+// How far the pointer may move between press and release and still be a click; more is selecting text by dragging.
+// Not the selection itself: a click into text that is already selected still sees it, and was swallowed (21.11.2026).
+export const CLICK_MOVE_TOLERANCE_PX = 4;
+
+export interface Press {
+  x: number;
+  y: number;
+}
+
+/** A click that says "read up to here", wherever on the bubble (also on a part with a click of its own, Peuqui
+ * 27.11.2026): not the end of a drag from `press` (where the pointer went down; null when the click came without a
+ * press, e.g. from the keyboard). */
+export function isPlainClick(event: MouseEvent, press: Press | null): boolean {
+  return press === null || Math.hypot(event.clientX - press.x, event.clientY - press.y) <= CLICK_MOVE_TOLERANCE_PX;
+}

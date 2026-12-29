@@ -1,0 +1,18 @@
+{
+  "plugin_display_name": {
+    "de": "DeepL Translator",
+    "en": "DeepL Translator"
+  },
+  "plugin_description": {
+    "de": "Übersetzt mit DeepL zwischen rund 30 Sprachen: kurze Texte direkt, ganze Dokumente aus dem Dokumentenordner in einem Aufruf als neue Datei. Markdown bleibt erhalten, Codeblöcke werden nicht übersetzt; die Anrede (du oder Sie) ist wählbar. Nötig: DeepL-API-Key; der kostenlose (endet auf :fx) reicht für 500.000 Zeichen im Monat.",
+    "en": "Translates with DeepL between about 30 languages: short texts directly, whole documents from the documents folder in one call as a new file. Markdown is preserved, code blocks are not translated, and the form of address (informal or formal) is selectable. Required: DeepL API key; the free one (ends in :fx) covers 500,000 characters per month."
+  },
+  "deepl_cred_api_key": {
+    "de": "DeepL API Key",
+    "en": "DeepL API Key"
+  },
+  "deepl_cred_api_key_hint": {
+    "de": "API Key von deepl.com/pro#developer.\nFree Keys enden auf :fx (500.000 Zeichen/Monat kostenlos).",
+    "en": "API key from deepl.com/pro#developer.\nFree keys end with :fx (500,000 chars/month free)."
+  }
+}

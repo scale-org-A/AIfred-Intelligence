@@ -1,0 +1,1 @@
+- search_documents → Indexierte Dokumente nach Bedeutung und Wortlaut durchsuchen (eine bestimmte Datei → read_file)

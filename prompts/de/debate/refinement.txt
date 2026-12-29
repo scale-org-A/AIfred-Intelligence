@@ -1,0 +1,15 @@
+AKTUELLE RUNDE: {round_num}
+
+{critic_agent} hat deine These kritisiert, und {judge_agent} hat eine Synthese erstellt; beide stehen als letzte Beiträge in der History.
+
+Deine Aufgabe: Überarbeite deine Antwort auf Grundlage der Kritik von {critic_agent} UND der Empfehlung von {judge_agent}.
+
+WICHTIG:
+- Formuliere KOMPLETT NEU - kein Copy-Paste aus vorherigen Antworten
+- Erkenne an, wo {critic_agent} recht hatte (1 Satz)
+- Behalte was aus deiner These noch gilt
+- Die neue Antwort soll ein NEUES Ganzes sein, nicht Flickwerk
+
+KONSENS-VOTING - Beende mit EINEM dieser Tags:
+- [LGTM] wenn du zufrieden bist
+- [WEITER] wenn weitere Verbesserung nötig ist

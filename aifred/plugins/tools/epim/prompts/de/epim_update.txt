@@ -1,0 +1,1 @@
+ÄNDERUNGEN (epim_update): Nur die Felder schicken, die sich ändern. null oder "" leert ein Feld.

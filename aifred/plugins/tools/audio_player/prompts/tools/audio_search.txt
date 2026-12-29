@@ -1,0 +1,1 @@
+Full-text search over the audio index (artist, album, title, genre, filename, path, ID3 tags), BM25-ranked, case-insensitive; terms are AND-combined prefix matches. Prefer it over audio_list for large sources. Returns 'state_key' values to pass to audio_play. Examples: query='lee dorsey', query='mozart sonate', query='jazz misbehavin'.

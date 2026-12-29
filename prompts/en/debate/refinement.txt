@@ -1,0 +1,15 @@
+CURRENT ROUND: {round_num}
+
+{critic_agent} has critiqued your thesis, and {judge_agent} has created a synthesis; both are the latest contributions in the history.
+
+Your task: Revise your answer based on the critique of {critic_agent} AND the recommendation of {judge_agent}.
+
+IMPORTANT:
+- Formulate COMPLETELY NEW - no copy-paste from previous answers
+- Acknowledge where {critic_agent} was right (1 sentence)
+- Keep what remains valid from your thesis
+- The new answer should be a NEW whole, not patchwork
+
+CONSENSUS VOTING - End with ONE of these tags:
+- [LGTM] if you are satisfied
+- [WEITER] if further improvement is needed

@@ -1,0 +1,74 @@
+{
+  "plugin_display_name": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "plugin_description": {
+    "de": "Beantwortet Mails erlaubter Absender automatisch (abschaltbar) und gibt AIfred Mailwerkzeuge: Posteingang ansehen, Mails und Anhänge lesen, in allen Ordnern suchen, Mails senden (nach Bestätigung des Entwurfs) und markieren. Löschen, Verschieben und Ordner anlegen nur im Chat der Weboberfläche. Ein zweites Postfach kann AIfred nur lesen. Nötig: IMAP- und SMTP-Zugang.",
+    "en": "Answers mail from allowed senders automatically (can be switched off) and gives AIfred mail tools: view the inbox, read mails and attachments, search all folders, send mail (after the draft is confirmed) and mark mail. Deleting, moving and creating folders work only in the web chat. A second mailbox is read-only for AIfred. Required: IMAP and SMTP access."
+  },
+  "email_cred_imap_host": {
+    "de": "IMAP Host",
+    "en": "IMAP Host"
+  },
+  "email_cred_imap_port": {
+    "de": "IMAP Port",
+    "en": "IMAP Port"
+  },
+  "email_cred_smtp_host": {
+    "de": "SMTP Host",
+    "en": "SMTP Host"
+  },
+  "email_cred_smtp_port": {
+    "de": "SMTP Port",
+    "en": "SMTP Port"
+  },
+  "email_cred_user": {
+    "de": "Benutzername / E-Mail",
+    "en": "Username / Email"
+  },
+  "email_cred_password": {
+    "de": "Passwort",
+    "en": "Password"
+  },
+  "email_cred_from": {
+    "de": "Anzeigename (optional)",
+    "en": "Display Name (optional)"
+  },
+  "email_cred_allowed_senders": {
+    "de": "Erlaubte Absender",
+    "en": "Allowed Senders"
+  },
+  "email_cred_allowed_senders_hint": {
+    "de": "Kommagetrennte Liste von E-Mail-Adressen oder Domains.\nBeispiel: user@mail.de, @family.de\n* = alle erlaubt, leer = niemand erlaubt.\nErster Eintrag = Owner (bekommt erhöhte Rechte).",
+    "en": "Comma-separated email addresses or domains.\nExample: user@mail.de, @family.de\n* = allow all, empty = allow none.\nFirst entry = owner (gets elevated permissions)."
+  },
+  "email_cred_sent_folder": {
+    "de": "Gesendet-Ordner",
+    "en": "Sent folder"
+  },
+  "email_cred_sent_folder_hint": {
+    "de": "IMAP-Ordnername, in den gesendete Mails kopiert werden.\nProvider-abhängig: GMX = 'Gesendet', viele andere = 'Sent'.\nAlle Ordner anzeigen: email-Tool mit action='list_folders'.",
+    "en": "IMAP folder name where sent mails are copied.\nProvider-specific: GMX = 'Gesendet', many others = 'Sent'.\nList all folders: email tool with action='list_folders'."
+  },
+  "email_cred_readonly_imap_host": {
+    "de": "Lese-Postfach: IMAP Host",
+    "en": "Read-only mailbox: IMAP Host"
+  },
+  "email_cred_readonly_imap_host_hint": {
+    "de": "Zweites Postfach, das Agenten nur lesen: Es wird dort nie gesendet, gelöscht oder verschoben, und Mails bleiben ungelesen.\nVorgabe ist der Server von mail.de.\nOhne Host, Benutzer und Passwort gibt es das Werkzeug email_readonly nicht.",
+    "en": "Second mailbox that agents can only read: nothing is ever sent, deleted or moved there, and mails stay unread.\nThe default is the mail.de server.\nWithout host, user and password the email_readonly tool does not exist."
+  },
+  "email_cred_readonly_imap_port": {
+    "de": "Lese-Postfach: IMAP Port",
+    "en": "Read-only mailbox: IMAP Port"
+  },
+  "email_cred_readonly_user": {
+    "de": "Lese-Postfach: Benutzername / E-Mail",
+    "en": "Read-only mailbox: Username / Email"
+  },
+  "email_cred_readonly_password": {
+    "de": "Lese-Postfach: Passwort",
+    "en": "Read-only mailbox: Password"
+  }
+}

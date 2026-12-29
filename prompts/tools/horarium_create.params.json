@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Short descriptive name for the job"
+    },
+    "schedule_type": {
+      "type": "string",
+      "enum": [],
+      "description": "Type of schedule"
+    },
+    "schedule_expr": {
+      "type": "string",
+      "description": "Cron expression, interval in seconds, or ISO timestamp"
+    },
+    "message": {
+      "type": "string",
+      "description": "The prompt/message AIfred will process at the scheduled time"
+    },
+    "keeps_notes": {
+      "type": "boolean",
+      "description": "Whether the job keeps a file (Akte): a notes file in the workspace where it records what it needs to know across runs. true = worth it when the job has to know something across runs (observations over weeks, price histories, items already used that must not repeat); false = every run fetches everything fresh (e.g. a daily overview from calendar and mail). Required: if the user did not say and it is not clear, ask them briefly before you create the job. The file also needs a job tier of 2 or more."
+    },
+    "agent": {
+      "type": "string",
+      "description": "Agent to use (default: aifred)",
+      "default": "aifred"
+    },
+    "delivery": {
+      "type": "string",
+      "enum": [],
+      "description": "How to deliver the result (default: review)",
+      "default": "review"
+    },
+    "channel": {
+      "type": "string",
+      "description": "Target channel for 'announce' delivery, one of the channels switched on: {channels}"
+    },
+    "recipient": {
+      "type": "string",
+      "description": "Recipient for 'announce' delivery: an e-mail address or user name. On a channel spoken in rooms: a room, '@group' for a group or '*' for all rooms (default)"
+    },
+    "webhook_url": {
+      "type": "string",
+      "description": "URL for 'webhook' delivery"
+    },
+    "fixed_text": {
+      "type": "boolean",
+      "description": "true = no model run: 'message' goes out word for word at the exact scheduled time. Needs delivery 'announce'. For alarms and plain reminders.",
+      "default": false
+    },
+    "audio_type": {
+      "type": "string",
+      "enum": [],
+      "description": "On a channel spoken in rooms: the sound before the announcement. 'notification' = gentle chime (default), 'alarm' = alarm sound, for waking up or urgent matters."
+    },
+    "end_date": {
+      "type": "string",
+      "description": "Optional end of a cron or interval job: YYYY-MM-DD (that day still runs) or YYYY-MM-DDTHH:MM (no run after it). Leave it out for a job without an end"
+    },
+    "max_tier": {
+      "type": "integer",
+      "description": "Optional security tier of the job (0 read only, 1 communicate, 2 write data into the workspace, 3 system). Left out, the job gets your own tier, at most 2. You cannot grant more than you have."
+    }
+  },
+  "required": [
+    "name",
+    "schedule_type",
+    "schedule_expr",
+    "message",
+    "keeps_notes"
+  ]
+}

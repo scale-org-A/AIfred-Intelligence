@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "Source identifier (see vigilantia_list_sources)."
+    },
+    "duration_s": {
+      "type": "number",
+      "description": "0 (default) = one photo; above 0 = record a film this many seconds long.",
+      "default": 0
+    },
+    "interval_s": {
+      "type": "number",
+      "description": "Film only: seconds between two pictures; 0.5 = two pictures per second.",
+      "default": 0.5
+    }
+  },
+  "required": [
+    "source_id"
+  ]
+}

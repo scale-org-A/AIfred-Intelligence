@@ -1,0 +1,2 @@
+SCHEDULED TASKS (JOBS):
+A job carries out a task at its time and delivers the result. You manage them for the user.

@@ -1,0 +1,250 @@
+"""Sandbox (execute_code) plugin.
+
+Die Tool-Fassade hier, Descriptions aus ``prompts/tools/`` (load_tool_description-Konvention), die Anleitung aus den
+``prompts/<de|en>/``-Fragmenten (granted_tools-gated). Die Maschinerie liegt ebenfalls im Plugin (seit Paket 6a,
+01.12.2026): die Ausführung in bubblewrap in ``execution.py``, der Headless-Chrome in ``browser_render.py``, ihre
+Grenzen in ``config.py``. Kern bleibt der Ausgabeordner der Sitzung samt URLs und Marker-Zeilen (``lib/chat_output.py``),
+den auch andere Plugins, Kanäle und der Teilauftrags-Kern nutzen.
+"""
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Optional
+
+from ....lib.chat_output import (
+    OUTPUT_HTML_URL_MARKER,
+    OUTPUT_IMAGE_URL_MARKER,
+    VISION_FOCUS_MARKER,
+)
+from ....lib.config import VENDOR_URL
+from ....lib.function_calling import Tool
+from ....lib.logging_utils import log_message
+from ....lib.plugin_base import (
+    PluginContext,
+    load_plugin_prompt,
+    load_tool_description,
+    load_tool_parameters,
+    plugin_text,
+)
+from ....lib.security import TIER_WRITE_DATA
+from .config import SANDBOX_TIMEOUT_SECONDS
+
+
+def _looks_like_html_document(text: str) -> bool:
+    """True when STDOUT starts with a full HTML document.
+
+    Guard against models printing their HTML instead of writing
+    an .html file — the printed copy wastes thousands of context tokens
+    and skips the interactive chat embed.
+    """
+    head = text.lstrip()[:64].lower()
+    return head.startswith(("<!doctype html", "<html"))
+
+
+def _note(name: str) -> str:
+    """A note to the model on a tool's result: ``prompts/en/notes/<name>.txt`` (the results are English, as every
+    tool's answer to the model)."""
+    return load_plugin_prompt(__file__, f"notes/{name}", "en")
+
+
+def _available_libraries() -> str:
+    """The libraries a sandbox run can import, for the tool descriptions.
+
+    The sandbox runs AIfred's own venv (execution.py), so what imports here
+    imports there. Candidates and their purpose live in
+    prompts/tools/sandbox_libraries.json; only installed ones are named —
+    the list says what the sandbox really has, not what it might have.
+    Nothing can be installed from inside a run (read-only venv, no network)."""
+    import importlib.util
+    import json
+
+    candidates = json.loads(
+        (Path(__file__).parent / "prompts" / "tools" / "sandbox_libraries.json").read_text(encoding="utf-8"),
+    )
+    available = [purpose for module, purpose in candidates.items() if importlib.util.find_spec(module) is not None]
+    return "Python standard library plus " + ", ".join(available)
+
+
+def get_sandbox_tools(session_id: str | None = None) -> list[Tool]:
+    """Create sandbox tools for LLM function calling.
+
+    Returns three tools:
+      - execute_code       (TIER_WRITE_DATA):   documents/ mounted read-only
+      - execute_code_write (TIER_WRITE_DATA): documents/ mounted read-write
+      - render_html        (TIER_WRITE_DATA):   headless-Chrome verify pass
+        for an OUTPUT_HTML_URL (console messages + screenshot)
+
+    The pipeline filters by max_tier — contexts below TIER_WRITE_DATA see
+    no sandbox tool at all (execute_code itself is TIER_WRITE_DATA).
+
+    Args:
+        session_id: Session ID for output file organization and cleanup.
+    """
+
+    async def _run(code: str, description: str, allow_write: bool) -> str:
+        from .execution import execute_sandboxed_code
+
+        if not code or not code.strip():
+            return json.dumps({"error": "No code provided"})
+
+        tool_label = "execute_code_write" if allow_write else "execute_code"
+        log_message(f"🔧 {tool_label}: {description or '(no description)'}")
+
+        result = await execute_sandboxed_code(
+            code, session_id=session_id or "", allow_write=allow_write,
+        )
+
+        # Format output for LLM
+        parts: list[str] = []
+
+        if result.timed_out:
+            parts.append("⏰ TIMEOUT: Execution exceeded time limit.")
+
+        if result.stdout and _looks_like_html_document(result.stdout):
+            # Educate instead of echoing ~5k tokens of markup back
+            if result.html_urls:
+                parts.append(_note("html_in_stdout_captured"))
+            else:
+                parts.append(_note("html_in_stdout"))
+        elif result.stdout:
+            parts.append(f"STDOUT:\n{result.stdout}")
+
+        if result.stderr:
+            parts.append(f"STDERR:\n{result.stderr}")
+
+        if result.html_urls:
+            for html_url in result.html_urls:
+                parts.append(f"{OUTPUT_HTML_URL_MARKER}{html_url}")
+            parts.append(_note("html_embedded"))
+
+        if result.images:
+            for img_url in result.images:
+                parts.append(f"{OUTPUT_IMAGE_URL_MARKER}{img_url}")
+            parts.append(_note("plot_image_shown"))
+
+        if result.exit_code != 0 and not result.timed_out:
+            parts.append(f"EXIT CODE: {result.exit_code}")
+
+        if not parts:
+            parts.append("Code executed successfully (no output).")
+
+        return "\n\n".join(parts)
+
+    async def _execute_code(code: str, description: str = "") -> str:
+        return await _run(code, description, allow_write=False)
+
+    async def _execute_code_write(code: str, description: str = "") -> str:
+        return await _run(code, description, allow_write=True)
+
+    async def _render_html(
+        html_url: str, wait_ms: int = 0, actions: list | None = None,
+        vision_focus: str = "",
+    ) -> str:
+        from .browser_render import render_html_in_browser
+
+        if not html_url or not html_url.strip():
+            return json.dumps({"error": "No html_url provided"})
+
+        log_message(f"🔧 render_html: {html_url} ({len(actions or [])} action(s))")
+        result = await render_html_in_browser(
+            html_url.strip(), session_id=session_id or "",
+            wait_ms=wait_ms or None, actions=actions,
+        )
+
+        parts: list[str] = []
+        if result.timed_out:
+            parts.append("⏰ TIMEOUT: Browser render exceeded time limit.")
+        if result.error:
+            parts.append(f"ERROR: {result.error}")
+
+        if result.action_errors:
+            joined = "\n".join(result.action_errors)
+            parts.append(f"ACTION ERRORS ({len(result.action_errors)}):\n{joined}")
+
+        if result.evaluations:
+            joined = "\n".join(result.evaluations)
+            parts.append(f"EVALUATE RESULTS ({len(result.evaluations)}):\n{joined}")
+
+        if result.console_messages:
+            joined = "\n".join(result.console_messages)
+            parts.append(f"BROWSER CONSOLE ({len(result.console_messages)} message(s)):\n{joined}")
+        elif not result.error:
+            parts.append("BROWSER CONSOLE: no messages (no JS errors detected).")
+
+        if result.screenshot_urls:
+            for url in result.screenshot_urls:
+                parts.append(f"{OUTPUT_IMAGE_URL_MARKER}{url}")
+            if vision_focus and vision_focus.strip():
+                # Single-line transport (the marker is parsed line-based in
+                # describe_screenshots)
+                parts.append(
+                    f"{VISION_FOCUS_MARKER}{' '.join(vision_focus.split())}"
+                )
+            parts.append(_note("screenshot_shown"))
+
+        return "\n\n".join(parts)
+
+
+    _libraries = _available_libraries()
+    return [
+        Tool(
+            name="execute_code",
+            checks_work=True,  # a reviewer keeps it (function_calling.Tool.checks_work)
+            tier=TIER_WRITE_DATA,
+            description=load_tool_description(__file__, "execute_code")
+            .replace("{VENDOR_BASE}", VENDOR_URL).replace("{AVAILABLE_LIBRARIES}", _libraries)
+            .replace("{TIMEOUT_SECONDS}", str(SANDBOX_TIMEOUT_SECONDS)),
+            parameters=load_tool_parameters(__file__, "execute_code"),
+            executor=_execute_code,
+        ),
+        Tool(
+            name="execute_code_write",
+            tier=TIER_WRITE_DATA,
+            description=load_tool_description(__file__, "execute_code_write")
+            .replace("{VENDOR_BASE}", VENDOR_URL).replace("{AVAILABLE_LIBRARIES}", _libraries)
+            .replace("{TIMEOUT_SECONDS}", str(SANDBOX_TIMEOUT_SECONDS)),
+            parameters=load_tool_parameters(__file__, "execute_code"),
+            executor=_execute_code_write,
+        ),
+        Tool(
+            name="render_html",
+            checks_work=True,  # a reviewer keeps it (function_calling.Tool.checks_work)
+            preview_url_argument="html_url",  # the bubble shows the page, as of the last call (function_calling.Tool)
+            screenshots=True,                 # its pictures are screenshots: one gallery (function_calling.Tool)
+            tier=TIER_WRITE_DATA,
+            description=load_tool_description(__file__, "render_html").replace("{VENDOR_BASE}", VENDOR_URL),
+            parameters=load_tool_parameters(__file__, "render_html"),
+            executor=_render_html,
+        ),
+    ]
+
+
+@dataclass
+class SandboxPlugin:
+    name: str = "sandbox"
+
+    def is_available(self) -> bool:
+        return True
+
+    def get_tools(self, ctx: PluginContext) -> list[Tool]:
+        return get_sandbox_tools(session_id=ctx.session_id)
+
+    def get_prompt_instructions(self, lang: str, granted_tools: set[str]) -> str:
+        # Kein Hardcoding — atomare Fragmente in prompts/<de|en>/ beim Plugin.
+        from ....lib.plugin_base import load_plugin_instructions
+        return load_plugin_instructions(self, lang, granted_tools)
+
+    def get_ui_status(self, tool_name: str, tool_args: dict[str, Any], lang: str) -> str:
+        if tool_name == "render_html":
+            return "🖼️ HTML"
+        if tool_name not in ("execute_code", "execute_code_write"):
+            return ""
+        if not tool_args:
+            return plugin_text(Path(__file__).parent, "tool_code_generating", lang)
+        desc = tool_args.get("description", "")
+        prefix = "✍️" if tool_name == "execute_code_write" else "⚙️"
+        return f"{prefix} {desc[:60]}" if desc else plugin_text(Path(__file__).parent, "tool_code_running", lang)
+
+
+plugin = SandboxPlugin()

@@ -1,0 +1,2 @@
+GEPLANTE AUFGABEN (JOBS):
+Ein Job führt zu seiner Zeit einen Auftrag aus und stellt das Ergebnis zu. Du verwaltest sie für den Benutzer.

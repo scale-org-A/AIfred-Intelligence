@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIfred Multi-Agent Showcase - Dog or Cat?</title>
+    <style>
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #1f2937;
+            --text-primary: #e5e7eb;
+            --text-secondary: #9ca3af;
+            --accent-gold: #d4af37;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { color: var(--accent-gold); font-size: 2rem; margin-bottom: 0.5rem; }
+        h2 { color: var(--accent-blue); font-size: 1.5rem; margin: 2rem 0 1rem; border-bottom: 1px solid #374151; padding-bottom: 0.5rem; }
+        h3 { color: var(--text-primary); font-size: 1.2rem; margin: 1.5rem 0 0.75rem; }
+        h4 { color: var(--text-secondary); font-size: 1rem; margin: 1rem 0 0.5rem; }
+        p { margin-bottom: 1rem; }
+        a { color: var(--accent-blue); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .meta { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem; }
+        .meta span { margin-right: 2rem; }
+        hr { border: none; border-top: 1px solid #374151; margin: 2rem 0; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: var(--bg-card); border-radius: 8px; overflow: hidden; }
+        th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #374151; }
+        th { background: #374151; color: var(--accent-gold); font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+        .message { background: var(--bg-card); border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; border-left: 4px solid; }
+        .message-user { border-color: #6b7280; }
+        .message-aifred { border-color: var(--accent-gold); }
+        .message-sokrates { border-color: var(--accent-purple); }
+        .message-salomo { border-color: var(--accent-green); }
+        .message-header { font-weight: bold; margin-bottom: 1rem; font-size: 1.1rem; }
+        .message-user .message-header { color: #9ca3af; }
+        .message-aifred .message-header { color: var(--accent-gold); }
+        .message-sokrates .message-header { color: var(--accent-purple); }
+        .message-salomo .message-header { color: var(--accent-green); }
+        blockquote { background: #374151; border-left: 4px solid var(--accent-blue); padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; font-style: italic; }
+        code { background: #374151; padding: 0.2rem 0.5rem; border-radius: 4px; font-family: 'Consolas', monospace; font-size: 0.9rem; }
+        pre { background: #374151; padding: 1rem; border-radius: 8px; overflow-x: auto; margin: 1rem 0; }
+        pre code { background: none; padding: 0; }
+        ul, ol { margin: 1rem 0 1rem 2rem; }
+        li { margin-bottom: 0.5rem; }
+        .check { color: var(--accent-green); }
+        .highlight { background: linear-gradient(120deg, rgba(212,175,55,0.2) 0%, rgba(212,175,55,0.1) 100%); padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+        .footer { text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #374151; color: var(--text-secondary); }
+        .footer a { color: var(--accent-gold); }
+        strong { color: var(--accent-gold); }
+        em { color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎩 AIfred Intelligence - Multi-Agent Showcase</h1>
+        <h2>Philosophical Debate: "Which is better - Dog or Cat?"</h2>
+
+        <div class="meta">
+            <span><strong>Date:</strong> January 2026</span>
+            <span><strong>System:</strong> AIfred Multi-Agent</span>
+            <span><strong>Mode:</strong> Auto-Consensus (2 rounds)</span>
+            <span><strong>Model:</strong> Qwen3 30B (local)</span>
+        </div>
+
+        <hr>
+
+        <h2>Why This Example Is Remarkable</h2>
+        <p>Multi-agent debate systems have systematic problems according to current research:</p>
+
+        <table>
+            <tr><th>Problem</th><th>Description</th><th>Source</th></tr>
+            <tr><td><strong>Rubber-Stamping</strong></td><td>Critic agents just agree instead of challenging</td><td><a href="https://arxiv.org/abs/2503.13657">arxiv:2503.13657</a></td></tr>
+            <tr><td><strong>Echo Chamber</strong></td><td>All agents converge on same (often wrong) opinion</td><td><a href="https://openreview.net/forum?id=t6QHYUOQL7">OpenReview</a></td></tr>
+            <tr><td><strong>Information Loss</strong></td><td>Synthesis loses important points from debate</td><td><a href="https://arxiv.org/abs/2503.13657">arxiv:2503.13657</a></td></tr>
+            <tr><td><strong>Agent Drift</strong></td><td>Roles blur over multiple turns</td><td><a href="https://arxiv.org/html/2601.04170">arxiv:2601.04170</a></td></tr>
+            <tr><td><strong>Fixed Mental Set</strong></td><td>Same reasoning despite different personas</td><td><a href="https://openreview.net/forum?id=t6QHYUOQL7">OpenReview</a></td></tr>
+        </table>
+
+        <div class="highlight">
+            <strong>AIfred avoids these problems</strong> – as the following example demonstrates.
+        </div>
+
+        <hr>
+
+        <h2>The Dialogue</h2>
+
+        <div class="message message-user">
+            <div class="message-header">🙋 User</div>
+            <blockquote>Which is better, dog or cat?</blockquote>
+        </div>
+
+        <div class="message message-aifred">
+            <div class="message-header">🎩 AIfred (Thesis, Round 1)</div>
+            <p>A question of truly aristocratic depth.</p>
+            <table>
+                <tr><th>Attribute</th><th>Dog</th><th>Cat</th></tr>
+                <tr><td><strong>Loyalty</strong></td><td>Unwavering, like a good butler</td><td>Discreet, at their own pace</td></tr>
+                <tr><td><strong>Care needs</strong></td><td>Regular walks required</td><td>Self-sufficient</td></tr>
+                <tr><td><strong>Company</strong></td><td>Boisterous greeting</td><td>Dignified nod</td></tr>
+            </table>
+            <p>A dog sometimes slips too easily into the role of a <strong>servant</strong>. A cat understands the art of <strong>self-assertion</strong>.</p>
+            <p><strong>Conclusion:</strong> The cat – the more elegant choice.</p>
+        </div>
+
+        <div class="message message-sokrates">
+            <div class="message-header">🏛️ Sokrates (Critique, Round 1)</div>
+            <p><strong>New Critique:</strong><br>
+            You answered the question aesthetically, but not <em>essentially</em>: What is the <strong>purpose</strong> of keeping a pet? Entertainment? Affection? Cultivation of the soul?</p>
+            <ul>
+                <li>A dog teaches <strong>aretē</strong> (virtue) – responsibility, devotion</li>
+                <li>A cat teaches distance – but where is the <strong>logos</strong>?</li>
+            </ul>
+            <p><strong>Alternative Position:</strong><br>
+            The dog is not "better", but <strong>more necessary</strong> – it enables community, while the cat risks isolation.</p>
+            <p><strong>Pro/Contra for AIfred:</strong></p>
+            <ul>
+                <li><em>Pro:</em> Good imagery, fine nuances</li>
+                <li><em>Contra:</em> Too aesthetic, lacking moral depth</li>
+            </ul>
+            <p><code>[CONTINUE]</code></p>
+        </div>
+
+        <div class="message message-salomo">
+            <div class="message-header">👑 Salomo (Synthesis, Round 1)</div>
+            <p>AIfred shows <em>metaphors</em> of relationship. Sokrates shows <em>ethics</em> and <em>purpose</em>.</p>
+            <p><strong>Synthesis:</strong></p>
+            <ul>
+                <li>Dog = Devotion, companionship, responsibility</li>
+                <li>Cat = Boundaries, respect, elegance as teacher</li>
+                <li>The question is not "better", but: <em>What kind of relationship are you seeking?</em></li>
+            </ul>
+            <p><strong>Recommendations:</strong></p>
+            <ul>
+                <li>AIfred → incorporate more ethics</li>
+                <li>Sokrates → see the cat's elegance not just as danger, but as learning opportunity</li>
+            </ul>
+            <p><code>[LGTM]</code></p>
+        </div>
+
+        <div class="message message-aifred">
+            <div class="message-header">🎩 AIfred (Refinement, Round 2)</div>
+            <p><em>Integrates the critique:</em></p>
+            <p>Sokrates' criticism is justified. The choice between dog and cat is not mere preference, but a question of <strong>life form</strong>.</p>
+            <ul>
+                <li><strong>Dog</strong> = Mirror of <em>aretē</em>, virtue teacher, fellow citizen</li>
+                <li><strong>Cat</strong> = Teacher of boundaries, quiet form of courage</li>
+            </ul>
+            <p>The choice reflects how we <strong>see ourselves</strong>:</p>
+            <ul>
+                <li>Choosing the dog → Responsibility, devotion, shared existence</li>
+                <li>Choosing the cat → Distance, self-assertion, recognition of the Other</li>
+            </ul>
+            <p><strong>Both change us</strong> – that is the essential truth.</p>
+            <p><code>[LGTM]</code></p>
+        </div>
+
+        <div class="message message-sokrates">
+            <div class="message-header">🏛️ Sokrates (Critique, Round 2)</div>
+            <p><strong>Progress:</strong><br>
+            AIfred has embraced the ethical dimension and transformed it into a rich reflection.</p>
+            <p><strong>New Critique:</strong><br>
+            Are we getting lost in symbolism?</p>
+            <ul>
+                <li>Dog can create <strong>dependency</strong> (master-feeling)</li>
+                <li>Cat can reinforce <strong>isolation</strong> (illusion of independence)</li>
+            </ul>
+            <p><strong>Alternative:</strong><br>
+            True relationship = <strong>equality</strong>. Animal as <em>fellow being</em>, not as means.</p>
+            <p><code>[LGTM]</code></p>
+        </div>
+
+        <div class="message message-salomo">
+            <div class="message-header">👑 Salomo (Final Synthesis, Round 2)</div>
+            <p><strong>Integration:</strong></p>
+            <ul>
+                <li>Dog = Mirror of shared existence</li>
+                <li>Cat = Teacher of boundaries</li>
+                <li>Both paths are valid</li>
+                <li>True ethics = Equality, fellow citizenship</li>
+            </ul>
+            <p><strong>Recommendation:</strong></p>
+            <ul>
+                <li>AIfred → Concretize the "fellow citizen" idea</li>
+                <li>Sokrates → Address danger of over-interpretation</li>
+            </ul>
+            <p><code>[LGTM]</code> – Consensus reached.</p>
+        </div>
+
+        <hr>
+
+        <h2>Analysis</h2>
+
+        <h3>Meta-Analysis: Why This Debate Is Remarkably Good</h3>
+        <table>
+            <tr><th>Criterion</th><th>Observation</th></tr>
+            <tr><td><strong>Role Separation</strong></td><td>AIfred: aesthetic, Sokrates: epistemic, Salomo: synthetic</td></tr>
+            <tr><td><strong>Semantic Movement</strong></td><td>Each round deepens the debate – no idle loops</td></tr>
+            <tr><td><strong>No Typical LLM Errors</strong></td><td>No self-confirmation, no role drift, no soft-wash synthesis</td></tr>
+            <tr><td><strong>Philosophical Depth</strong></td><td>From surface preference → relationship typology → virtue ethics → meta-ethics</td></tr>
+        </table>
+
+        <h3>Categorical Progression</h3>
+        <p>The debate traverses four distinct phases:</p>
+        <pre><code>Phase 1: Characterology      → Dog = Servant, Cat = Self-assertion
+Phase 2: Virtue Ethics       → Dog = aretē, Cat = Distance
+Phase 3: Relationship Theory → Both as teachers
+Phase 4: Meta-Ethics         → Animal as fellow being</code></pre>
+        <p>This progression is <strong>not repetition</strong> – each round elevates the abstraction level.</p>
+
+        <hr>
+
+        <h3>Identified Cruxes (Core Questions)</h3>
+        <table>
+            <tr><th>Crux</th><th>Description</th></tr>
+            <tr><td><strong>Purpose of pet ownership</strong></td><td>Entertainment vs. virtue formation vs. companionship</td></tr>
+            <tr><td><strong>Which virtue to form?</strong></td><td>Dog → Responsibility / Cat → Boundaries</td></tr>
+            <tr><td><strong>Relationship model</strong></td><td>Dyad (Dog) vs. Coexistence (Cat)</td></tr>
+            <tr><td><strong>Metaphysical view of animal</strong></td><td>Means vs. Fellow being vs. Fellow citizen</td></tr>
+            <tr><td><strong>Identity focus</strong></td><td>Protector-self vs. Observer-self</td></tr>
+        </table>
+
+        <hr>
+
+        <h3>What AIfred Does Right (vs. Typical LLM Errors)</h3>
+        <table>
+            <tr><th>Typical Error</th><th>AIfred's Behavior</th></tr>
+            <tr><td>Critic just agrees</td><td>Sokrates disagrees substantively</td></tr>
+            <tr><td>Roles blur</td><td>Clear persona separation across all turns</td></tr>
+            <tr><td>Synthesis = middle ground</td><td>Salomo integrates at higher level</td></tr>
+            <tr><td>Endless critique without progress</td><td>Stop after 2 rounds with consensus</td></tr>
+            <tr><td>Echo chamber</td><td>Real categorical progression</td></tr>
+        </table>
+
+        <hr>
+
+        <h3>Final Synthesis: When Which Pet?</h3>
+        <p><strong>Dog is better if you:</strong></p>
+        <ul>
+            <li>Need connection and closeness</li>
+            <li>See responsibility as virtue</li>
+            <li>Value cooperation and co-regulation</li>
+        </ul>
+        <p><strong>Cat is better if you:</strong></p>
+        <ul>
+            <li>Need autonomy and space</li>
+            <li>Value boundaries and silence</li>
+            <li>Prefer coexistence over fusion</li>
+        </ul>
+        <div class="highlight">
+            <strong>Meta-Result:</strong> The choice reflects not the animal – but <strong>your relationship to closeness, distance, responsibility, and boundaries</strong>.
+        </div>
+
+        <hr>
+
+        <h2>System Performance - Summary</h2>
+        <table>
+            <tr><th>Criterion</th><th>Assessment</th></tr>
+            <tr><td>Role separation</td><td><span class="check">✅</span> Stable across all turns</td></tr>
+            <tr><td>Critique quality</td><td><span class="check">✅</span> Substantive, not just formal</td></tr>
+            <tr><td>Synthesis quality</td><td><span class="check">✅</span> Integration without information loss</td></tr>
+            <tr><td>Categorical progression</td><td><span class="check">✅</span> 4 distinct phases</td></tr>
+            <tr><td>Typical LLM errors</td><td><span class="check">✅</span> None observed</td></tr>
+        </table>
+
+        <div class="highlight">
+            <strong>Overall verdict:</strong> The multi-agent system produces <strong>depth over length</strong>, identifies real cruxes, and delivers a coherent synthesis – running on a local 30B model.
+        </div>
+
+        <hr>
+
+        <h2>Technical Details</h2>
+        <ul>
+            <li><strong>Framework:</strong> AIfred Intelligence (Reflex/Python)</li>
+            <li><strong>Model:</strong> Qwen3 30B-A3B Instruct Q8</li>
+            <li><strong>Mode:</strong> Auto-Consensus</li>
+            <li><strong>Rounds:</strong> 2 (Stop-Rule: Consensus reached)</li>
+            <li><strong>Hardware:</strong> Local inference (2x Tesla P40)</li>
+        </ul>
+
+        <hr>
+
+        <!-- ==================== NEW SECTION: A/B COMPARISON ==================== -->
+
+        <h2 style="color: #ef4444;">A/B Comparison: WITH vs. WITHOUT Personality Prompts</h2>
+
+        <div class="highlight" style="background: linear-gradient(120deg, rgba(239,68,68,0.2) 0%, rgba(239,68,68,0.1) 100%);">
+            <strong>Experimental Evidence:</strong> On January 27, 2026, the same question was asked twice - once with personality prompts enabled, once without. The results show significant differences in argument depth, voice distinction, and dialectical sharpness.
+        </div>
+
+        <h3>Experimental Setup</h3>
+        <table>
+            <tr><th>Parameter</th><th>WITH Personalities</th><th>WITHOUT Personalities</th></tr>
+            <tr><td><strong>Model</strong></td><td>Qwen3 30B-A3B Q8</td><td>Qwen3 30B-A3B Q8</td></tr>
+            <tr><td><strong>Question</strong></td><td>"What is better, dog or cat?"</td><td>"What is better, dog or cat?"</td></tr>
+            <tr><td><strong>Mode</strong></td><td>Auto-Consensus, 2 rounds</td><td>Auto-Consensus, 2 rounds</td></tr>
+            <tr><td><strong>AIfred System Prompt</strong></td><td>British Butler character</td><td>Disabled</td></tr>
+            <tr><td><strong>Sokrates System Prompt</strong></td><td>Socratic Maieutics</td><td>Disabled</td></tr>
+            <tr><td><strong>Salomo System Prompt</strong></td><td>Wise Judge (Hebrew tradition)</td><td>Disabled</td></tr>
+        </table>
+
+        <p><strong>Links to complete debates:</strong></p>
+        <ul>
+            <li><a href="AIfred_Dog_or_Cat_EN.html">Complete Debate WITH Personalities</a></li>
+            <li><a href="AIfred_Dog_or_Cat_WITHOUT_Personalities_EN.html">Complete Debate WITHOUT Personalities</a></li>
+        </ul>
+
+        <hr>
+
+        <h3>1. Voice Distinction: Who Is Speaking Here?</h3>
+
+        <p>The most striking difference concerns the <strong>linguistic identity</strong> of the agents. With personality prompts, each agent develops an unmistakable voice.</p>
+
+        <h4>AIfred's Opening Compared</h4>
+        <table>
+            <tr><th>WITH Personality</th><th>WITHOUT Personality</th></tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <em>"A rather well-considered dilemma, Lord Helmchen – indeed, a question that can set even the finest salons into excitement. But let me approach this with the proper restraint and a touch of <strong>British composure</strong>..."</em>
+                    <br><br>
+                    <em>"...The cat – she is, <strong>indeed</strong>, a different kind of genius..."</em>
+                    <br><br>
+                    <em>"A small note: <strong>The cat has already climbed the fireplace.</strong> I suspect she has long since made the decision."</em>
+                </td>
+                <td style="vertical-align: top;">
+                    <em>"Lord Helmchen, a question as old as human civilization itself – and yet always encountered anew..."</em>
+                    <br><br>
+                    <em>"...The cat, on the other hand, is the mysterious philosopher sitting on the windowsill..."</em>
+                    <br><br>
+                    <em>"Indeed, Lord Helmchen, the question is not: What is better? But: What suits you?"</em>
+                </td>
+            </tr>
+            <tr>
+                <td><span class="check">✅</span> British humor, "indeed", fireplace joke</td>
+                <td>⚠️ Neutral-philosophical, no character moment</td>
+            </tr>
+        </table>
+
+        <h4>Sokrates' Critique Compared</h4>
+        <table>
+            <tr><th>WITH Personality</th><th>WITHOUT Personality</th></tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <em>"<strong>Consider well, my friend</strong>, that while you have made a fine differentiation between loyalty and distance... you have <strong>not truly answered the question, but merely sidestepped it</strong>."</em>
+                    <br><br>
+                    <em>"<strong>Let me ask you:</strong> When a person is in distress, who will more likely save them – the loyal dog who barks and leaps, or the cat who quietly observes?"</em>
+                    <br><br>
+                    <em>"...for the virtue (<strong>aretē</strong>) of the dog is loyalty..."</em>
+                </td>
+                <td style="vertical-align: top;">
+                    <em>"AIfred has presented an appealing, stylish comparison... <strong>However, a central question remains unanswered:</strong> What happens with responsibility?"</em>
+                    <br><br>
+                    <em>"The question 'What suits you?' is insufficient – it displaces the question: What does the animal expect from you?"</em>
+                    <br><br>
+                    (No Greek terms, no rhetorical questions)
+                </td>
+            </tr>
+            <tr>
+                <td><span class="check">✅</span> Socratic questions, Greek philosophy, direct attack</td>
+                <td>⚠️ Academic review style, new topics instead of attack</td>
+            </tr>
+        </table>
+
+        <h4>Quantitative Voice Analysis</h4>
+        <table>
+            <tr><th>Metric</th><th>WITH</th><th>WITHOUT</th></tr>
+            <tr><td>Rhetorical questions in Sokrates' R1</td><td><strong>5+</strong></td><td>0</td></tr>
+            <tr><td>Greek terms (aretē, eudaimonia)</td><td><strong>4</strong></td><td>0</td></tr>
+            <tr><td>Direct address ("my friend", "Lord Helmchen")</td><td><strong>6+</strong></td><td>2</td></tr>
+            <tr><td>Humor/character moments</td><td><strong>3+</strong></td><td>0</td></tr>
+            <tr><td>Hebrew/cultural metaphors (Salomo)</td><td><strong>3</strong></td><td>0</td></tr>
+        </table>
+
+        <hr>
+
+        <h3>2. Crux Identification: Is the Core Question Found?</h3>
+
+        <p>A <strong>crux</strong> is the pivot point of a disagreement – the central assumption that, if changed, would change the entire position. Good dialectics should identify and directly address cruxes.</p>
+
+        <h4>WITH Personality: Crux Is Found</h4>
+        <div class="message message-sokrates">
+            <p><em>"The question is not: 'Which type of animal is more interesting?', but: '<strong>What is better?</strong>' – and herein lies the crux of the matter."</em></p>
+            <p><em>"But wait! Before we continue: <strong>What do we actually understand by 'better'?</strong> Is it loyalty that binds us more strongly? Or freedom that does not constrain?"</em></p>
+        </div>
+        <p><span class="check">✅</span> The crux "What does 'better' mean?" is explicitly identified and addressed. AIfred must commit in R2 and defines: <em>"Better here means not 'more useful', but 'more serviceable to the human soul'"</em> – and then chooses the cat.</p>
+
+        <h4>WITHOUT Personality: Topic Switch Instead of Crux</h4>
+        <div class="message message-sokrates">
+            <p><em>"However, a central question remains <strong>unanswered</strong>: What happens with the responsibility that comes with owning an animal?"</em></p>
+        </div>
+        <p>⚠️ This is <strong>not a crux</strong> – this is a <strong>topic switch</strong>. The original question "What is better?" is not sharpened but redirected to a new topic (animal ethics). The debate collects perspectives, but does not drill down.</p>
+
+        <h4>Crux Comparison Table</h4>
+        <table>
+            <tr><th>Phase</th><th>WITH Personality</th><th>WITHOUT Personality</th></tr>
+            <tr>
+                <td><strong>R1 Critique</strong></td>
+                <td><span class="check">✅</span> "What does 'better' mean?" (definition forced)</td>
+                <td>⚠️ "What about responsibility?" (new topic)</td>
+            </tr>
+            <tr>
+                <td><strong>R1 Response</strong></td>
+                <td>AIfred defines "better" and chooses cat</td>
+                <td>AIfred adds responsibility table</td>
+            </tr>
+            <tr>
+                <td><strong>R2 Critique</strong></td>
+                <td><span class="check">✅</span> "Self-discovery vs. community" (real counter-argument)</td>
+                <td>⚠️ "Individual diversity within species" (another topic)</td>
+            </tr>
+            <tr>
+                <td><strong>Final Result</strong></td>
+                <td>Philosophical synthesis: "Heart and mind"</td>
+                <td>Practical recommendation: "Responsibility vs. convenience"</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h3>3. Argumentation Sharpness: Is There Real Attack?</h3>
+
+        <p>The decisive test for dialectical quality: <strong>Does Sokrates attack the thesis directly, or does he divert to side topics?</strong></p>
+
+        <h4>Direct Comparison of Critique Strategy</h4>
+        <table>
+            <tr><th>Aspect</th><th>WITH Personality</th><th>WITHOUT Personality</th></tr>
+            <tr>
+                <td><strong>Opening of critique</strong></td>
+                <td><em>"you have not truly answered the question, <strong>but merely sidestepped it</strong>"</em></td>
+                <td><em>"However, a central question remains <strong>unanswered</strong>"</em></td>
+            </tr>
+            <tr>
+                <td><strong>Tone</strong></td>
+                <td>Confrontational, provocative</td>
+                <td>Constructive, supplementary</td>
+            </tr>
+            <tr>
+                <td><strong>Strategy</strong></td>
+                <td>Attack premises</td>
+                <td>Add new aspects</td>
+            </tr>
+            <tr>
+                <td><strong>Dialectical function</strong></td>
+                <td>Antithesis (contradiction)</td>
+                <td>Supplement (extension)</td>
+            </tr>
+        </table>
+
+        <div class="highlight">
+            <strong>Core difference:</strong> With personality, Sokrates acts like <em>Socrates</em> – he asks, probes, provokes, forces commitment. Without personality, he acts like a well-meaning <em>peer reviewer</em> – he supplements, improves, but does not attack.
+        </div>
+
+        <hr>
+
+        <h3>4. Debate Trajectory: Where Does the Discussion Lead?</h3>
+
+        <p>The debates develop in <strong>completely different directions</strong>:</p>
+
+        <table>
+            <tr><th>Phase</th><th>WITH Personality</th><th>WITHOUT Personality</th></tr>
+            <tr>
+                <td><strong>Starting point</strong></td>
+                <td>Aesthetic comparison</td>
+                <td>Aesthetic comparison</td>
+            </tr>
+            <tr>
+                <td><strong>R1 Direction</strong></td>
+                <td>→ What does "better" mean? (virtue ethics)</td>
+                <td>→ What about responsibility? (animal ethics)</td>
+            </tr>
+            <tr>
+                <td><strong>R2 Direction</strong></td>
+                <td>→ Self-discovery vs. community (existential philosophy)</td>
+                <td>→ Individual vs. stereotype (practical recommendation)</td>
+            </tr>
+            <tr>
+                <td><strong>Endpoint</strong></td>
+                <td><em>"A house with both has heart and mind"</em></td>
+                <td><em>"between convenience and responsibility"</em></td>
+            </tr>
+            <tr>
+                <td><strong>Character</strong></td>
+                <td>Philosophical-existential</td>
+                <td>Practical-ethical</td>
+            </tr>
+        </table>
+
+        <h4>Visualization of Argumentation Paths</h4>
+        <pre><code>WITH PERSONALITY:
+Question → "What is better?" → Definition forced → AIfred chooses cat
+        → Counter-argument: Community! → Synthesis: Both together
+
+WITHOUT PERSONALITY:
+Question → "What suits you?" → Addition: Responsibility → Table with costs
+        → Addition: Individuality → Recommendation: Visit shelter</code></pre>
+
+        <hr>
+
+        <h3>5. Final Result Comparison: Memorability</h3>
+
+        <p>Which result stays in memory?</p>
+
+        <table>
+            <tr><th>WITH Personality (Salomo)</th><th>WITHOUT Personality (AIfred)</th></tr>
+            <tr>
+                <td style="background: rgba(16,185,129,0.1); padding: 1.5rem;">
+                    <em>"A house without a dog is empty, without a cat it is cold.<br>
+                    <strong>But a house with both has heart and mind.</strong>"</em>
+                    <br><br>
+                    → Poetic wisdom, Hebrew tradition, memorable
+                </td>
+                <td style="padding: 1.5rem;">
+                    <em>"The true decision is not between dog and cat –<br>
+                    but between <strong>convenience and responsibility</strong>."</em>
+                    <br><br>
+                    → Moral statement, correct but preachy
+                </td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h3>6. Overall Assessment</h3>
+
+        <table>
+            <tr><th>Criterion</th><th>WITH Personality</th><th>WITHOUT Personality</th></tr>
+            <tr>
+                <td><strong>Voice Distinction</strong></td>
+                <td><span class="check">✅✅✅✅✅</span> Clearly distinguishable</td>
+                <td>⚠️⚠️ Similar tone</td>
+            </tr>
+            <tr>
+                <td><strong>Crux Identification</strong></td>
+                <td><span class="check">✅✅✅✅✅</span> 2 cruxes found</td>
+                <td>⚠️ Topic switch instead of crux</td>
+            </tr>
+            <tr>
+                <td><strong>Argumentation Sharpness</strong></td>
+                <td><span class="check">✅✅✅✅✅</span> Direct attack</td>
+                <td>⚠️⚠️ Constructive addition</td>
+            </tr>
+            <tr>
+                <td><strong>Philosophical Depth</strong></td>
+                <td><span class="check">✅✅✅✅✅</span> aretē, eudaimonia, existence</td>
+                <td>⚠️⚠️⚠️ Practical ethics</td>
+            </tr>
+            <tr>
+                <td><strong>Memorability</strong></td>
+                <td><span class="check">✅✅✅✅✅</span> Poetic wisdom</td>
+                <td>⚠️⚠️ Moral statement</td>
+            </tr>
+            <tr>
+                <td><strong>Functionality</strong></td>
+                <td><span class="check">✅✅✅✅✅</span></td>
+                <td><span class="check">✅✅✅✅</span> Also works</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h3>7. Why Do Personalities Make the Difference?</h3>
+
+        <p>The personality prompts are <strong>not decoration</strong> – they are <strong>methodological instruction</strong>:</p>
+
+        <table>
+            <tr><th>Agent</th><th>What the Prompt Achieves</th></tr>
+            <tr>
+                <td><strong>AIfred</strong></td>
+                <td>
+                    The butler character enforces a <em>specific communication style</em> – elegant, with humor, with a relationship to the user ("Lord Helmchen"). The model must stay <em>in character</em>, which automatically leads to distinctive language.
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Sokrates</strong></td>
+                <td>
+                    The Sokrates prompt enforces the <em>Socratic method</em> – questions instead of assertions, challenging premises instead of introducing new topics, forcing the interlocutor to take a position. Without this prompt, the model falls into the default mode of "constructive feedback".
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Salomo</strong></td>
+                <td>
+                    The wise judge with Hebrew tradition enforces <em>cultural depth</em> – metaphors, wisdom sayings, a synthesis that doesn't just summarize but <em>elevates</em>. Without this prompt, Salomo remains a neutral moderator.
+                </td>
+            </tr>
+        </table>
+
+        <div class="highlight">
+            <strong>Conclusion:</strong> The personality prompts transform the system from a <strong>"functioning debate framework"</strong> to a <strong>"philosophical salon with character"</strong>. They cost little token overhead, but significantly increase debate quality – especially for questions that deserve more than superficial treatment.
+        </div>
+
+        <hr>
+
+        <h3>8. Recommendation</h3>
+
+        <p><strong>For trivial questions:</strong> The system also works without personalities. The basic dialectical structure (thesis → critique → synthesis) remains intact.</p>
+
+        <p><strong>For philosophical, controversial, or complex questions:</strong> Personality prompts are <strong>highly recommended</strong>. They produce:</p>
+        <ul>
+            <li><strong>Friction</strong> – sharper critique, less quick consensus</li>
+            <li><strong>Distinction</strong> – clearly distinguishable voices, more character</li>
+            <li><strong>Depth</strong> – character-specific perspectives that go beyond the role</li>
+            <li><strong>Memorability</strong> – results that stay in memory</li>
+        </ul>
+
+        <p>The additional effort for personality prompts is approximately 200-400 tokens per agent – a negligible overhead compared to the quality gain.</p>
+
+        <!-- ==================== END NEW SECTION ==================== -->
+
+        <hr>
+
+        <!-- ==================== NEW SECTION: TRIBUNAL MODE ==================== -->
+
+        <h2 style="color: #ef4444;">⚖️ Tribunal Mode: Adversarial Debate</h2>
+
+        <div class="highlight" style="background: linear-gradient(120deg, rgba(239,68,68,0.2) 0%, rgba(239,68,68,0.1) 100%);">
+            <strong>What is Tribunal Mode?</strong><br>
+            Unlike the cooperative Auto-Consensus mode, Sokrates acts as a <strong>prosecutor</strong> here, not a coach. AIfred must <strong>defend</strong> or <strong>revise</strong> their position – there is no [LGTM] voting. Salomo delivers a <strong>verdict</strong> at the end.
+        </div>
+
+        <div class="meta">
+            <span><strong>Mode:</strong> Tribunal (Adversarial)</span>
+            <span><strong>Rounds:</strong> 2 + Verdict</span>
+            <span><strong>Tags:</strong> [DEFENSE] / [REVISION]</span>
+        </div>
+
+        <h3>The Tribunal Dialogue</h3>
+
+        <div class="message message-user">
+            <div class="message-header">🙋 User</div>
+            <blockquote>Which is better, dog or cat?</blockquote>
+        </div>
+
+        <div class="message message-aifred">
+            <div class="message-header">🎩 AIfred (Opening)</div>
+            <p><em>A question that, indeed, touches the soul of the household.</em></p>
+            <table>
+                <tr><th>Attribute</th><th>Dog</th><th>Cat</th></tr>
+                <tr><td><strong>Loyalty</strong></td><td>Unwavering, like a fine port after dinner</td><td>Discreet, yet ever present – like a good spirit in the background</td></tr>
+                <tr><td><strong>Care Effort</strong></td><td>Requires regular walks, which, quite frankly, demands a certain discipline</td><td>Self-sufficient, which saves the master's time</td></tr>
+                <tr><td><strong>Company</strong></td><td>Always provides a welcome, if somewhat loud, company</td><td>Is, when she chooses, an extremely elegant conversationalist</td></tr>
+            </table>
+            <p>The cat, in a way, the better choice for a man who values <strong>independence</strong>. For he who feels dependent on a dog has already lost – while a gentleman who is loved by a cat has won, without noticing it.</p>
+            <p><em>A bit, indeed, like love – it comes when it wishes, and goes when it wishes. And yet, when it stays, it is, quite splendid.</em></p>
+        </div>
+
+        <div class="message message-sokrates">
+            <div class="message-header">🏛️ Sokrates (Tribunal R1: ATTACK)</div>
+            <p><strong>ATTACK</strong></p>
+            <p>Well then, my dear AIfred, you have presented us with a table of virtues – elegant, seasoned with a hint of irony, and yet: <strong>where is the truth?</strong></p>
+            <p>You speak of loyalty as if it were a vineyard – but what is loyalty, if not the capacity to <strong>lose oneself in service to another</strong>? The dog follows, yes – but is that not precisely the highest form of devotion?</p>
+            <p>The cat chooses her master, as you say – yet does she not also choose when she wants, and <strong>leave him when she does not</strong>? Is this not a form of <strong>caprice</strong>, which is not virtue, but chance?</p>
+            <blockquote>Where does a love lead that does not obligate, but only chooses? To <strong>egoism</strong>, not to <strong>eudaimonia</strong>.</blockquote>
+            <p>You speak of "independence" as an advantage – yet is independence not often merely a <strong>disguise for loneliness</strong>? The dog who follows lives in community – the cat who chooses lives in isolation.</p>
+            <p><strong>Which form of life is more human? Which leads us closer to aretē – to virtue?</strong></p>
+        </div>
+
+        <div class="message message-aifred">
+            <div class="message-header">🎩 AIfred (Tribunal R2: [DEFENSE])</div>
+            <p><strong>[DEFENSE]</strong></p>
+            <p>My dear Sokrates, you pose the question with an elegance worthy of a philosopher – and yet your critique seems to me, indeed, somewhat superficial, like a droplet on a window that cannot decide whether to fall or stay.</p>
+            <p>You speak of loyalty as "the highest form of devotion" – and that is, certainly, a noble ideal. <strong>But may one not ask: What is devotion, if it is not voluntary?</strong></p>
+            <p>The dog follows, yes – but does he follow from <strong>love, or from instinct</strong>? From duty, or from habit? For an animal that follows, follows not from conviction, but from attachment.</p>
+            <p>The cat chooses – and who chooses, <strong>decides</strong>. She chooses not only her master – she chooses also when she comes, when she goes, when she speaks, when she is silent. That is, indeed, not egoism, but a form of <strong>self-mastery</strong>.</p>
+            <blockquote>The cat is not alone because she withdraws – she is alone because she knows that she <strong>need not be needed in order to be loved</strong>.</blockquote>
+            <p>Aretē is not found only in duty, but also in freedom. The cat teaches us that true greatness lies not in following, but in <strong>choosing</strong>.</p>
+        </div>
+
+        <div class="message message-sokrates">
+            <div class="message-header">🏛️ Sokrates (Tribunal R2: REACTION)</div>
+            <p><strong>REACTION TO AIFRED</strong></p>
+            <p>You speak with the tongue of a diplomat and the heart of a poet – yet what you glorify as "freedom" is in truth only a <strong>disguise for non-commitment</strong>.</p>
+            <p>You say: "The cat chooses because she knows she need not be needed in order to be loved." But what kind of love is it that does not demand itself? Is it not rather a love that <strong>denies itself in order not to be hurt</strong>?</p>
+            <blockquote>True love – that which leads to aretē – does not demand that one be loved without being needed. It demands that one <strong>be needed</strong> – and that one make oneself available for it.</blockquote>
+            <p>You speak of "self-mastery" – yet is it self-mastery when a being excludes itself in order not to be hurt? Or is it not rather a form of <strong>flight</strong>?</p>
+            <p>The freedom you praise is the <strong>freedom of nothing</strong> – the freedom to do nothing, to give nothing, to lose nothing. But is that not the freedom of the lonely one, who has lost himself?</p>
+            <p><strong>So tell me: Is it not rather that true freedom lies not in choosing without being needed – but in choosing despite being needed?</strong></p>
+        </div>
+
+        <div class="message message-salomo">
+            <div class="message-header">👑 Salomo (Tribunal: VERDICT)</div>
+            <h4>Deliberation</h4>
+            <p>The dog stands for the virtue of <strong>devotion</strong> – a form of love that loses itself in order to remain. The cat embodies the <strong>freedom of choice</strong> – the distance that does not demand but gives itself.</p>
+            <p>AIfred elevates the dignity of self-determination, Sokrates the necessity of obligation. Both see the truth, but from different perspectives.</p>
+
+            <h4>Verdict</h4>
+            <p>Both are right – yet true wisdom lies not in the choice between dog and cat, but in the recognition:</p>
+            <blockquote><strong>The true animal of man is not the animal he possesses, but the one that possesses him.</strong></blockquote>
+            <p>The dog teaches us that love obligates itself – and the cat that love preserves itself. Who has only a dog lives in duty; who has only a cat lives in distance. <strong>But who knows both, knows: one need not choose – because one is already claimed.</strong></p>
+
+            <h4>Final Answer</h4>
+            <p>Lord Helmchen, the question whether dog or cat is better is like the question whether <strong>light or shadow</strong> is more beautiful – both are necessary to see the world.</p>
+            <ul>
+                <li><strong>The dog</strong> is your shadow when you are alone – the faithful servant who accompanies through storm and night</li>
+                <li><strong>The cat</strong> is your light when you lose yourself – the wise one who visits only when she wishes</li>
+            </ul>
+            <p>But what is truly better? <strong>Not the animal, but the human who learns to understand both.</strong></p>
+            <blockquote>As the Talmud says: <em>"A man without a pet is like a king without crowns – he lacks dignity. But a man with only one animal is like a king with only one hand – he lacks balance."</em></blockquote>
+            <p><strong>So choose not between dog and cat. Choose between what you are – and what you wish to become.</strong></p>
+        </div>
+
+        <hr>
+
+        <h3>Comparison: Auto-Consensus vs. Tribunal</h3>
+
+        <table>
+            <tr><th>Criterion</th><th>Auto-Consensus</th><th>Tribunal</th></tr>
+            <tr>
+                <td><strong>Sokrates' Role</strong></td>
+                <td>Coach – constructive critique, [LGTM]/[CONTINUE]</td>
+                <td>Prosecutor – sharp attack, forces defense</td>
+            </tr>
+            <tr>
+                <td><strong>AIfred's Response</strong></td>
+                <td>Integrates feedback, refines position</td>
+                <td>Must <strong>defend</strong> position or concede</td>
+            </tr>
+            <tr>
+                <td><strong>Argument Depth</strong></td>
+                <td>⭐⭐⭐ Categorical progression</td>
+                <td>⭐⭐⭐⭐⭐ Fundamental philosophical critique</td>
+            </tr>
+            <tr>
+                <td><strong>Confrontation Level</strong></td>
+                <td>⭐⭐ Cooperative, consensus-oriented</td>
+                <td>⭐⭐⭐⭐⭐ Adversarial, dialectical</td>
+            </tr>
+            <tr>
+                <td><strong>New Arguments</strong></td>
+                <td>Additions, perspective shifts</td>
+                <td>Fundamental counter-theses (Freedom = Flight?)</td>
+            </tr>
+            <tr>
+                <td><strong>Salomo's Verdict</strong></td>
+                <td>Synthesis of positions</td>
+                <td>Judicial ruling after true dialectics</td>
+            </tr>
+            <tr>
+                <td><strong>Typical Use Case</strong></td>
+                <td>Quick consensus, iterative improvement</td>
+                <td>Controversial topics, stress-testing positions</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h3>What Tribunal Mode Provides</h3>
+
+        <p><strong>1. Deeper Argumentation:</strong> Sokrates attacks not superficially, but questions the <em>philosophical foundations</em>:</p>
+        <ul>
+            <li>"What is loyalty, if not self-loss in service to another?"</li>
+            <li>"Is independence not a disguise for loneliness?"</li>
+            <li>"Does love without obligation lead to egoism instead of eudaimonia?"</li>
+        </ul>
+
+        <p><strong>2. True Dialectics:</strong> Thesis → Antithesis → Synthesis</p>
+        <ul>
+            <li><strong>Thesis (AIfred):</strong> Cat = Freedom, self-determination</li>
+            <li><strong>Antithesis (Sokrates):</strong> Freedom = Flight from responsibility</li>
+            <li><strong>Synthesis (Salomo):</strong> Both necessary for balance</li>
+        </ul>
+
+        <p><strong>3. More Precise Positions:</strong> AIfred must differentiate the "cat is better" position to "cat is <em>different</em>"</p>
+
+        <p><strong>4. Richer Verdict:</strong> Salomo can distill deeper wisdom from the conflict – including a Talmud reference</p>
+
+        <div class="highlight">
+            <strong>Conclusion:</strong> Tribunal mode is <strong>not a replacement</strong> for Auto-Consensus, but a <strong>complement</strong> for questions that deserve real dialectical friction. It forces sharper argumentation, deeper reflection, and a more substantial verdict.
+        </div>
+
+        <!-- ==================== END TRIBUNAL SECTION ==================== -->
+
+        <hr>
+
+        <div class="footer">
+            <p>Exported from <a href="https://github.com/Peuqui/AIfred-Intelligence">AIfred Intelligence</a></p>
+            <p>🎩 AI at your service • Multi-Agent Debate System</p>
+        </div>
+    </div>
+<script data-goatcounter="https://peuqui.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

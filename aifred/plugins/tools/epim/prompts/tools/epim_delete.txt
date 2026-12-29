@@ -1,0 +1,1 @@
+Move an EPIM entry to the EPIM trash: an appointment, a contact, a note, a todo or a password entry.

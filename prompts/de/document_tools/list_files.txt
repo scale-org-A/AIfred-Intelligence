@@ -1,0 +1,1 @@
+- list_files → Dateien und Ordner auflisten (zeigt auch, was indexiert ist)

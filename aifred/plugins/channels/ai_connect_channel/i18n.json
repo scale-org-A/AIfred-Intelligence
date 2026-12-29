@@ -1,0 +1,46 @@
+{
+  "plugin_display_name": {
+    "de": "AI-Connect",
+    "en": "AI-Connect"
+  },
+  "plugin_description": {
+    "de": "Macht AIfred zum eigenen Teilnehmer im AI-Connect-Netz, über das sich Assistenten wie Coding-Sitzungen Nachrichten schicken. AIfred antwortet nur Peers aus der Liste erlaubter Peers; ein Antwort-Limit pro Peer stoppt Endlosschleifen. Er kann Peers auflisten, den Verlauf lesen und auf Anfrage anschreiben. Nötig: Bridge-Adresse, Token und ein eigener Peer-Name.",
+    "en": "Makes AIfred a participant in the AI-Connect network, through which assistants such as coding sessions exchange messages. AIfred only answers peers on the allowed-peers list, and a reply limit per peer stops endless loops. It can list peers, read the history and write to peers on request. Required: bridge address, token and a peer name for AIfred."
+  },
+  "ai_connect_cred_bridge_host": {
+    "de": "Bridge-Host",
+    "en": "Bridge host"
+  },
+  "ai_connect_cred_bridge_port": {
+    "de": "Port",
+    "en": "Port"
+  },
+  "ai_connect_cred_bridge_token": {
+    "de": "Bridge-Token",
+    "en": "Bridge token"
+  },
+  "ai_connect_cred_peer_name": {
+    "de": "Peer-Name (Host:Projekt)",
+    "en": "Peer name (Host:Project)"
+  },
+  "ai_connect_cred_allowed_peers": {
+    "de": "Erlaubte Peers (Komma-getrennt; kein '*')",
+    "en": "Allowed peers (comma-separated; no '*')"
+  },
+  "ai_connect_cred_allowed_peers_hint": {
+    "de": "Kommagetrennte Peer-Namen oder Muster, z. B. Mini:vllm-research, Mini:*.\nPeers sehen Sie mit peer_list.\nLeer = niemand erlaubt (fail-closed); ein einzelnes '*' wird nicht unterstützt.\nNur diese Peers lösen einen AIfred-Durchlauf aus; der Name geblockter Absender steht im Log.",
+    "en": "Comma-separated peer names or patterns, e.g. Mini:vllm-research, Mini:*.\nSee peers with peer_list.\nEmpty = allow none (fail-closed); a bare '*' is not supported.\nOnly these peers trigger an AIfred run; the name of blocked senders appears in the log."
+  },
+  "ai_connect_cred_reply_limit": {
+    "de": "Antwort-Limit pro Peer",
+    "en": "Reply limit per peer"
+  },
+  "ai_connect_cred_reply_limit_hint": {
+    "de": "Schutz vor Endlosschleifen: so viele Nachrichten eines Peers beantwortet AIfred im Zeitfenster. Weitere werden verworfen und im Log vermerkt.",
+    "en": "Loop guard: AIfred answers this many messages of one peer within the window. Further ones are dropped and noted in the log."
+  },
+  "ai_connect_cred_reply_window": {
+    "de": "Zeitfenster (Minuten)",
+    "en": "Window (minutes)"
+  }
+}

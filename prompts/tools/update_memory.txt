@@ -1,0 +1,1 @@
+Replace the text of an existing entry in your long-term memory, referenced by the ID shown in brackets in your memory context. The full text replaces the old content entirely, so carry over everything from the old entry that still holds.

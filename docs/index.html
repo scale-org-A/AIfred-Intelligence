@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIfred Intelligence - Multi-Agent AI Assistant with TTS & RAG</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="AIfred is a Multi-Agent AI Assistant featuring Text-to-Speech, RAG, Web Research, and Voice capabilities. Run locally with Ollama, vLLM, or llama.cpp. Features unique AIfred/Sokrates/Salomo debate system.">
+    <meta name="keywords" content="AI assistant, multi-agent, LLM, chatbot, TTS, text-to-speech, RAG, Ollama, voice assistant, Python, local AI, open source">
+    <meta name="author" content="Peuqui">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://peuqui.github.io/AIfred-Intelligence/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://peuqui.github.io/AIfred-Intelligence/">
+    <meta property="og:title" content="AIfred Intelligence - Multi-Agent AI Assistant">
+    <meta property="og:description" content="Multi-Agent AI Assistant with TTS, RAG, Web Research & Voice. Run locally with Ollama. Features AIfred/Sokrates/Salomo debate system.">
+    <meta property="og:site_name" content="AIfred Intelligence">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AIfred Intelligence - Multi-Agent AI Assistant">
+    <meta name="twitter:description" content="Multi-Agent AI Assistant with TTS, RAG, Web Research & Voice. Run locally with Ollama.">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 3rem;
+        }
+        .example-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .example-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        .example-card h2 {
+            margin-top: 0;
+            color: #4ecdc4;
+        }
+        .example-card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+        .example-card a.btn {
+            display: inline-block;
+            background: #4ecdc4;
+            color: #1a1a2e;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            margin-right: 0.5rem;
+            transition: background 0.2s;
+        }
+        .example-card a.btn:hover {
+            background: #45b7aa;
+        }
+        .example-card a.btn-secondary {
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+        }
+        .example-card a.btn-secondary:hover {
+            background: rgba(78, 205, 196, 0.3);
+        }
+        .tags {
+            margin-top: 1rem;
+        }
+        .tag {
+            display: inline-block;
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .tag-orange {
+            background: rgba(255, 165, 0, 0.2);
+            color: #ffa500;
+        }
+        .tag-purple {
+            background: rgba(147, 112, 219, 0.2);
+            color: #9370db;
+        }
+        .tag-green {
+            background: rgba(50, 205, 50, 0.2);
+            color: #32cd32;
+        }
+        .preview-img {
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .back-link a {
+            color: #4ecdc4;
+            text-decoration: none;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        .section-title {
+            font-size: 1.2rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 3rem 0 1.5rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AIfred Intelligence</h1>
+        <p class="subtitle">Example Conversations & Showcases</p>
+
+        <div class="section-title">Hardware &mdash; <span style="font-size: 0.8em; color: #888;">March 2026, updated August 2026</span></div>
+
+        <div class="example-card">
+            <h2>🔧 The Frankenstein MiniPC — 5 GPUs, 192 GB VRAM, ~110W Idle</h2>
+            <p>
+                How a tiny AOOSTAR GEM 10 MiniPC ended up with five eGPUs across M.2&rarr;OCuLink
+                (4 dedicated lanes each) and USB4. The full story: from the first OCuLink test to sawing fan
+                grilles, fighting ReBAR, and running 235B+ models fully GPU-resident — with photos, cost
+                breakdown, model configurations, and lessons learned.
+            </p>
+            <p>
+                It started as 2x Quadro RTX 8000 + 2x Tesla P40 + a Tesla V100 modded from SXM2 to PCIe.
+                Since July 2026 the Pascal cards are gone: the machine now runs 2x RTX 8000 (48 GB) +
+                3x Tesla V100 (32 GB) = 192 GB VRAM, with no card below compute capability 7.0.
+            </p>
+            <div class="tags">
+                <span class="tag tag-orange">Hardware</span>
+                <span class="tag">5 GPUs</span>
+                <span class="tag">192 GB VRAM</span>
+                <span class="tag tag-green">24/7 Server</span>
+            </div>
+            <a class="btn" href="examples/Hardware_Setup_Frankenstein_MiniPC.html">View Full Setup</a>
+        </div>
+
+        <div class="section-title">Performance & Benchmarks &mdash; <span style="font-size: 0.8em; color: #888;">Feb&ndash;Mar 2026</span></div>
+
+        <div class="example-card">
+            <h2>🏆 Model Benchmark: "Dog vs Cat" Tribunal — 9 Models Compared</h2>
+            <p>
+                <strong>Same question, 9 different models, 18 sessions.</strong> "What is better, dog or cat?"
+                in Tribunal mode (AIfred argues &rarr; Sokrates attacks &rarr; 2 rounds &rarr; Salomo verdict).
+                Models range from Qwen3-Next-80B (3B active, ~31 tok/s) to Qwen3-235B (22B active, ~11 tok/s).
+                Hardware: 3x Tesla P40 + RTX 8000 = ~115 GB VRAM, all models fully GPU-resident.
+            </p>
+            <p>
+                <strong>Key finding:</strong> Qwen3-Next-80B with only 3B active parameters matches the 235B
+                model in debate quality (9.5/10) — at 3x the speed. GPT-OSS-120B is the speed champion (~50 tok/s)
+                but scores only 6/10 on quality. And GLM-4.7-REAP at IQ3_XXS quantization... invented its own language.
+            </p>
+            <p><strong>Compare the debates yourself — click any model to read the full tribunal:</strong></p>
+            <div class="tags">
+                <span class="tag tag-orange">Benchmark</span>
+                <span class="tag">9 Models</span>
+                <span class="tag">18 Sessions</span>
+                <span class="tag tag-purple">Tribunal Mode</span>
+            </div>
+            <p style="margin-top: 1rem; color: #4ecdc4; font-weight: 600;">⭐ Quality Champions (9.5/10):</p>
+            <a class="btn" href="examples/Benchmark_Qwen3-Next-80B_Tribunal_DE.html">Qwen3-Next-80B (DE) 🔊</a>
+            <a class="btn" href="examples/Benchmark_Qwen3-Next-80B_Tribunal_EN.html">Qwen3-Next-80B (EN)</a>
+            <a class="btn" href="examples/Benchmark_Qwen3-Next-80B-Thinking_Tribunal_DE.html">Qwen3-Next-80B Thinking (DE)</a>
+            <a class="btn" href="examples/Benchmark_Qwen3-235B-Q3_Tribunal_DE.html">Qwen3-235B Q3 (DE)</a>
+            <a class="btn" href="examples/Benchmark_Qwen3-235B-Q2_Tribunal_EN.html">Qwen3-235B Q2 (EN)</a>
+            <p style="margin-top: 0.5rem; color: #ffa500; font-weight: 600;">🏃 Speed Champion (~50 tok/s, 6/10 quality):</p>
+            <a class="btn btn-secondary" href="examples/Benchmark_GPT-OSS-120B_Tribunal_DE.html">GPT-OSS-120B (DE)</a>
+            <a class="btn btn-secondary" href="examples/Benchmark_GPT-OSS-120B_Tribunal_EN.html">GPT-OSS-120B (EN)</a>
+            <p style="margin-top: 0.5rem; color: #aaa; font-weight: 600;">📊 Other Models:</p>
+            <a class="btn btn-secondary" href="examples/Benchmark_Qwen3.5-122B_Tribunal_DE.html">Qwen3.5-122B (DE)</a>
+            <a class="btn btn-secondary" href="examples/Benchmark_MiniMax-M2.5-IQ3_Tribunal_EN.html">MiniMax-M2.5 IQ3 (EN)</a>
+            <a class="btn btn-secondary" href="examples/Benchmark_MiniMax-M2.5-Q2_Tribunal_EN.html">MiniMax-M2.5 Q2 (EN)</a>
+            <a class="btn btn-secondary" href="examples/Benchmark_Qwen3-235B-Q2_Tribunal_DE.html">Qwen3-235B Q2 (DE)</a>
+            <p style="margin-top: 0.5rem; color: #ff4444; font-weight: 600;">💀 The "Don't Do This" Award (2/10 — invented its own language):</p>
+            <a class="btn btn-secondary" href="examples/Benchmark_GLM-4.7-REAP-218B_Tribunal_DE.html">GLM-4.7-REAP IQ3_XXS (DE/EN) — "geschten Fe Herrenhelmhen"</a>
+            <a class="btn btn-secondary" href="https://github.com/Peuqui/AIfred-Intelligence/blob/main/docs/en/benchmarks/analysis-v2.md">Full Analysis (EN)</a>
+            <a class="btn btn-secondary" href="https://github.com/Peuqui/AIfred-Intelligence/blob/main/docs/de/benchmarks/analysis-v2.md">Full Analysis (DE)</a>
+        </div>
+
+        <div class="example-card">
+            <h2>Tensor Split Benchmark: Speed vs. Full Context</h2>
+            <p>
+                <strong>Does aggressive GPU placement matter?</strong> When running a 46.6 GB model across two
+                unequal GPUs (RTX 8000 + Tesla P40), the tensor split ratio determines how much computation
+                happens on the fast vs. slow GPU. This benchmark compares a balanced 2:1 split (full 262K context)
+                against an aggressive 11:1 split (32K context, 92% on the fast GPU).
+            </p>
+            <p>
+                Measured through a real 6-turn AIfred tribunal debate ("Is water wet?") with 3 agents across
+                2 rounds. Results: <strong>10&ndash;15% faster generation in Round 1</strong>, shrinking to ~4% in
+                Round 2. Prompt processing is ~2% <em>slower</em> with aggressive split. Total wall-clock
+                time: 10 seconds saved (113s vs 124s). Zero quality difference.
+            </p>
+            <div class="tags">
+                <span class="tag tag-orange">Benchmark</span>
+                <span class="tag">Multi-GPU</span>
+                <span class="tag">Tensor Split</span>
+                <span class="tag tag-green">Qwen3-Next:80B Local</span>
+            </div>
+            <a class="btn" href="examples/Benchmark_Tensor_Split_EN.html">View Full Benchmark</a>
+            <a class="btn btn-secondary" href="https://github.com/Peuqui/AIfred-Intelligence/blob/main/docs/en/benchmarks/tensor-split.md">Raw Data (Markdown)</a>
+        </div>
+
+        <div class="section-title">Multi-Agent Debates &mdash; <span style="font-size: 0.8em; color: #888;">Jan 2026</span></div>
+
+        <div class="example-card">
+            <h2>🏆 Dog or Cat — Philosophical Multi-Agent Debate</h2>
+            <p>
+                <strong>Why this matters:</strong> Research shows multi-agent debate systems struggle with
+                "rubber-stamping" (critics just agreeing), echo chambers, and information loss during synthesis.
+                This debate demonstrates AIfred avoiding all these failure modes – with a local 30B model.
+            </p>
+            <p>
+                A trivial question evolves through four categorical phases: Character typology → Virtue ethics →
+                Relationship theory → Meta-ethics of equality. Sokrates delivers real critique, Salomo synthesizes
+                without information loss.
+            </p>
+            <div class="tags">
+                <span class="tag tag-purple">Auto-Konsens</span>
+                <span class="tag">3 Agents</span>
+                <span class="tag">2 Rounds</span>
+                <span class="tag tag-green">Qwen3:30B Local</span>
+            </div>
+            <a class="btn" href="examples/AIfred_Hund_oder_Katze_DE.html">Konsens (DE) 🔊</a>
+            <a class="btn" href="examples/AIfred_Dog_or_Cat_EN.html">Consensus (EN) 🔊</a>
+            <a class="btn" href="examples/AIfred_Hund_oder_Katze_Tribunal_DE.html">Tribunal (DE)</a>
+            <a class="btn" href="examples/AIfred_Dog_or_Cat_Tribunal_EN.html">Tribunal (EN)</a>
+            <a class="btn btn-secondary" href="examples/Showcase_Hund_oder_Katze_MultiAgent_Debatte_DE.html">Konsens-Analyse (DE)</a>
+            <a class="btn btn-secondary" href="examples/Showcase_Dog_or_Cat_MultiAgent_Debate_EN.html">Consensus Analysis (EN)</a>
+            <a class="btn btn-secondary" href="examples/Showcase_Hund_oder_Katze_Tribunal_Debatte_DE.html">Tribunal-Analyse (DE)</a>
+            <a class="btn btn-secondary" href="examples/Showcase_Dog_or_Cat_Tribunal_Debate_EN.html">Tribunal Analysis (EN)</a>
+            <a class="btn btn-secondary" href="examples/AIfred_Hund_oder_Katze_OHNE_Persoenlichkeiten_DE.html">Ohne Persönlichkeiten (DE)</a>
+            <a class="btn btn-secondary" href="examples/AIfred_Dog_or_Cat_WITHOUT_Personalities_EN.html">Without Personalities (EN)</a>
+        </div>
+
+        <div class="example-card">
+            <h2>⚖️ Tribunal Mode — Error Handling Debate</h2>
+            <p>
+                <strong>Tribunal vs Auto-Consensus:</strong> In Tribunal mode, Sokrates acts as prosecutor (not coach).
+                AIfred must DEFEND or REVISE – there's no [LGTM] voting. This A/B comparison shows how personality
+                prompts affect the adversarial debate dynamic.
+            </p>
+            <p>
+                The question "Should every error be logged?" triggers a structured debate where AIfred defends his
+                position against Sokrates' attacks, and Salomo delivers a final verdict. Compare WITH vs WITHOUT
+                personality prompts to see the stylistic differences.
+            </p>
+            <div class="tags">
+                <span class="tag tag-purple">Tribunal Mode</span>
+                <span class="tag">3 Agents</span>
+                <span class="tag">A/B Comparison</span>
+                <span class="tag tag-green">Qwen3:30B Local</span>
+            </div>
+            <a class="btn" href="examples/AIfred_Error_Handling_Tribunal_MIT_Persoenlichkeiten_DE.html">Full Debate WITH (DE)</a>
+            <a class="btn" href="examples/AIfred_Error_Handling_Tribunal_WITH_Personalities_EN.html">Full Debate WITH (EN)</a>
+            <a class="btn btn-secondary" href="examples/AIfred_Error_Handling_Tribunal_OHNE_Persoenlichkeiten_DE.html">Full Debate WITHOUT (DE)</a>
+            <a class="btn btn-secondary" href="examples/AIfred_Error_Handling_Tribunal_WITHOUT_Personalities_EN.html">Full Debate WITHOUT (EN)</a>
+            <a class="btn btn-secondary" href="examples/Showcase_Error_Handling_Tribunal_Debatte_DE.html">Analysis (DE)</a>
+            <a class="btn btn-secondary" href="examples/Showcase_Error_Handling_Tribunal_Debate_EN.html">Analysis (EN)</a>
+        </div>
+
+        <div class="example-card">
+            <h2>🔬 A/B Test: Code Review – WITH vs WITHOUT Personalities</h2>
+            <p>
+                <strong>Does personality affect quality?</strong> This side-by-side comparison shows the same
+                "Should I split this Python function?" question answered with and without AIfred's Butler personality.
+                Both use Auto-Consensus mode with [LGTM]/[WEITER] voting.
+            </p>
+            <p>
+                Result: Personality prompts add stylistic flair (British expressions, philosophical references) but
+                the core technical analysis remains equivalent. This validates the 3-layer prompt architecture:
+                Identity (who) + Personality (how, optional) + Task (what).
+            </p>
+            <div class="tags">
+                <span class="tag tag-purple">Auto-Consensus</span>
+                <span class="tag">A/B Testing</span>
+                <span class="tag">Personality Study</span>
+                <span class="tag tag-green">Qwen3:30B Local</span>
+            </div>
+            <a class="btn" href="examples/AIfred_Code_Review_MIT_Persoenlichkeiten_DE.html">WITH Personality (DE)</a>
+            <a class="btn" href="examples/AIfred_Code_Review_WITH_Personalities_EN.html">WITH Personality (EN)</a>
+            <a class="btn btn-secondary" href="examples/AIfred_Code_Review_OHNE_Persoenlichkeiten_DE.html">WITHOUT Personality (DE)</a>
+            <a class="btn btn-secondary" href="examples/AIfred_Code_Review_WITHOUT_Personalities_EN.html">WITHOUT Personality (EN)</a>
+        </div>
+
+        <div class="section-title">Science & Math &mdash; <span style="font-size: 0.8em; color: #888;">Jan 2026</span></div>
+
+        <div class="example-card">
+            <h2>Chemistry: Balancing Combustion Equations</h2>
+            <p>
+                AIfred explains how to balance the combustion of ethanol step-by-step,
+                with proper chemical notation rendered via mhchem. Features a coefficient table
+                and verification of the law of conservation of mass.
+            </p>
+            <img class="preview-img" src="examples/Chemie.png" alt="Chemistry Example">
+            <div class="tags">
+                <span class="tag tag-orange">Standard Mode</span>
+                <span class="tag">mhchem</span>
+                <span class="tag">gpt-oss:120b</span>
+            </div>
+            <a class="btn" href="examples/Chemistry_EN.html">View Full Chat (EN)</a>
+            <a class="btn btn-secondary" href="examples/Chemie.html">Deutsch</a>
+        </div>
+
+        <div class="example-card">
+            <h2>Physics: Schrodinger Equation for a Victorian Gentleman</h2>
+            <p>
+                "Explain the Schrodinger equation as if I'm a Victorian gentleman" - AIfred rises to the challenge
+                with historical context, elegant LaTeX formulas, and analogies to a gentleman's drawing-room.
+                A masterclass in making quantum mechanics accessible.
+            </p>
+            <img class="preview-img" src="examples/Math.png" alt="Math Example">
+            <div class="tags">
+                <span class="tag tag-orange">Standard Mode</span>
+                <span class="tag">KaTeX</span>
+                <span class="tag">gpt-oss:120b</span>
+            </div>
+            <a class="btn" href="examples/Math_EN.html">View Full Chat (EN)</a>
+            <a class="btn btn-secondary" href="examples/Math.html">Deutsch</a>
+        </div>
+
+        <div class="section-title">Coding &mdash; <span style="font-size: 0.8em; color: #888;">Jan 2026</span></div>
+
+        <div class="example-card">
+            <h2>Python: Prime Number Calculator</h2>
+            <p>
+                A refined implementation of the Sieve of Eratosthenes algorithm, complete with
+                type hints, docstrings, and Butler-style code comments. Shows AIfred's ability
+                to write clean, well-documented code while maintaining his characteristic charm.
+            </p>
+            <img class="preview-img" src="examples/Coding.png" alt="Coding Example">
+            <div class="tags">
+                <span class="tag tag-orange">Standard Mode</span>
+                <span class="tag">Python</span>
+                <span class="tag">gpt-oss:120b</span>
+            </div>
+            <a class="btn" href="examples/Coding_EN.html">View Full Chat (EN)</a>
+            <a class="btn btn-secondary" href="examples/Coding.html">Deutsch</a>
+        </div>
+
+        <div class="section-title">Web Research &mdash; <span style="font-size: 0.8em; color: #888;">Jan 2026</span></div>
+
+        <div class="example-card">
+            <h2>Medical Research: Spinal Anesthesia Guidelines</h2>
+            <p>
+                A complex medical query about spinal anesthesia in patients with myasthenia gravis.
+                AIfred automatically searches medical literature, synthesizes findings from multiple
+                sources, and provides a cautious, well-referenced answer with proper citations.
+            </p>
+            <img class="preview-img" src="examples/WebResearch.png" alt="Web Research Example">
+            <div class="tags">
+                <span class="tag tag-green">Web Research</span>
+                <span class="tag">4 Sources</span>
+                <span class="tag">qwen3:14b</span>
+            </div>
+            <a class="btn" href="examples/WebResearch_EN.html">View Full Chat (EN)</a>
+            <a class="btn btn-secondary" href="examples/WebResearch.html">Deutsch</a>
+        </div>
+
+        <div class="back-link">
+            <a href="https://github.com/Peuqui/AIfred-Intelligence">Back to GitHub Repository</a>
+        </div>
+    </div>
+    <script data-goatcounter="https://peuqui.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

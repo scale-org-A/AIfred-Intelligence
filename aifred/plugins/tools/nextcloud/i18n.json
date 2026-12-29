@@ -1,0 +1,154 @@
+{
+  "plugin_display_name": {
+    "de": "Nextcloud",
+    "en": "Nextcloud"
+  },
+  "plugin_description": {
+    "de": "Greift auf Nextcloud zu: Termine, Aufgaben, Kontakte und Notizen suchen, lesen und ändern, dazu Dateien im Agentenordner lesen, schreiben, kopieren, verschieben und löschen (in den Papierkorb). Jedes Modul ist aus, nur lesend oder lesend und schreibend einstellbar. Nötig: Adresse, Benutzer und App-Passwort; was dem Benutzer erlaubt ist, erzwingt Nextcloud selbst.",
+    "en": "Accesses Nextcloud: search, read and change appointments, tasks, contacts and notes, plus read, write, copy, move and delete (to the trash) files in the agent folder. Each module can be set to off, read only, or read and write. Required: address, user and app password; what the user may do is enforced by Nextcloud itself."
+  },
+  "module_access_off": {
+    "de": "Aus",
+    "en": "Off"
+  },
+  "module_access_read": {
+    "de": "Lesen",
+    "en": "Read"
+  },
+  "module_access_write": {
+    "de": "Lesen und Schreiben",
+    "en": "Read and write"
+  },
+  "nextcloud_cred_url": {
+    "de": "Nextcloud-Adresse",
+    "en": "Nextcloud address"
+  },
+  "nextcloud_cred_url_hint": {
+    "de": "Adresse deiner Nextcloud, z. B. https://cloud.example.org oder https://example.org/nextcloud.",
+    "en": "Address of your Nextcloud, e.g. https://cloud.example.org or https://example.org/nextcloud."
+  },
+  "nextcloud_cred_user": {
+    "de": "Benutzer",
+    "en": "User"
+  },
+  "nextcloud_cred_user_hint": {
+    "de": "Am besten ein eigener Nextcloud-Benutzer für AIfred: Was du ihm nur lesend freigibst, kann AIfred auch nur lesen — das erzwingt Nextcloud selbst.",
+    "en": "Preferably a Nextcloud user of AIfred's own: what you share with it read-only, AIfred can only read — Nextcloud itself enforces that."
+  },
+  "nextcloud_cred_app_password": {
+    "de": "App-Passwort",
+    "en": "App password"
+  },
+  "nextcloud_cred_app_password_hint": {
+    "de": "In Nextcloud unter Einstellungen → Sicherheit → Neues App-Passwort erzeugen.",
+    "en": "Create it in Nextcloud under Settings → Security → new app password."
+  },
+  "nextcloud_cred_module_calendar": {
+    "de": "Termine",
+    "en": "Appointments"
+  },
+  "nextcloud_cred_module_tasks": {
+    "de": "Aufgaben",
+    "en": "Tasks"
+  },
+  "nextcloud_cred_module_contacts": {
+    "de": "Kontakte",
+    "en": "Contacts"
+  },
+  "tool_nextcloud_search": {
+    "de": "☁️ {entity}: {query}",
+    "en": "☁️ {entity}: {query}"
+  },
+  "tool_nextcloud_search_bare": {
+    "de": "☁️ {entity}...",
+    "en": "☁️ {entity}..."
+  },
+  "tool_nextcloud_get": {
+    "de": "☁️ Lese {entity}...",
+    "en": "☁️ Reading {entity}..."
+  },
+  "tool_nextcloud_create": {
+    "de": "☁️ Erstelle {entity}...",
+    "en": "☁️ Creating {entity}..."
+  },
+  "tool_nextcloud_update": {
+    "de": "☁️ Aktualisiere {entity}...",
+    "en": "☁️ Updating {entity}..."
+  },
+  "tool_nextcloud_delete": {
+    "de": "☁️ Lösche {entity}...",
+    "en": "☁️ Deleting {entity}..."
+  },
+  "nextcloud_cred_module_files": {
+    "de": "Dateien",
+    "en": "Files"
+  },
+  "nextcloud_cred_agent_folder": {
+    "de": "Agentenordner",
+    "en": "Agent folder"
+  },
+  "nextcloud_cred_agent_folder_hint": {
+    "de": "Der eine Ordner, in dem Agenten arbeiten dürfen. Fehlt er, legt der erste Schreibvorgang ihn an.",
+    "en": "The one folder agents may work in. If it is missing, the first write creates it."
+  },
+  "doc_source_nextcloud": {
+    "de": "Nextcloud",
+    "en": "Nextcloud"
+  },
+  "tool_nextcloud_file_list": {
+    "de": "☁️ Nextcloud-Dateien {path}",
+    "en": "☁️ Nextcloud files {path}"
+  },
+  "tool_nextcloud_file_read": {
+    "de": "☁️ Lese {path}...",
+    "en": "☁️ Reading {path}..."
+  },
+  "tool_nextcloud_file_write": {
+    "de": "☁️ Schreibe {path}...",
+    "en": "☁️ Writing {path}..."
+  },
+  "tool_nextcloud_file_move": {
+    "de": "☁️ Verschiebe {path}...",
+    "en": "☁️ Moving {path}..."
+  },
+  "tool_nextcloud_file_delete": {
+    "de": "☁️ Lösche {path}...",
+    "en": "☁️ Deleting {path}..."
+  },
+  "tool_nextcloud_file_upload": {
+    "de": "☁️ Kopiere nach Nextcloud: {path}...",
+    "en": "☁️ Copying to Nextcloud: {path}..."
+  },
+  "tool_nextcloud_file_download": {
+    "de": "☁️ Kopiere aus Nextcloud: {path}...",
+    "en": "☁️ Copying from Nextcloud: {path}..."
+  },
+  "nextcloud_cred_module_notes": {
+    "de": "Notizen",
+    "en": "Notes"
+  },
+  "nextcloud_cred_notes_folder": {
+    "de": "Notizenordner",
+    "en": "Notes folder"
+  },
+  "nextcloud_cred_notes_folder_hint": {
+    "de": "Der Ordner der Notizen-App. Liegt er im Konto eines anderen Benutzers, muss er mit dem Nextcloud-Benutzer von AIfred geteilt sein.",
+    "en": "The folder of the Notes app. If it lies in another user's account, it has to be shared with AIfred's Nextcloud user."
+  },
+  "nextcloud_cred_delete_note": {
+    "de": "Hinweis nach dem Löschen",
+    "en": "Note after deleting"
+  },
+  "nextcloud_cred_delete_note_hint": {
+    "de": "An: Nach dem Löschen eines Termins, einer Aufgabe, eines Kontakts oder einer Notiz sagt der Agent dazu, dass der Eintrag nur in Nextcloud gelöscht ist und in Programmen, die mit Nextcloud abgleichen (EPIM, Handy), stehen bleibt.\n\nAus, wenn kein anderes Programm mit dieser Nextcloud abgleicht.",
+    "en": "On: after deleting an appointment, task, contact or note, the agent mentions that the entry is deleted in Nextcloud only and stays in programs that sync with Nextcloud (EPIM, the phone).\n\nOff when no other program syncs with this Nextcloud."
+  },
+  "nextcloud_opt_on": {
+    "de": "An",
+    "en": "On"
+  },
+  "nextcloud_opt_off": {
+    "de": "Aus",
+    "en": "Off"
+  }
+}

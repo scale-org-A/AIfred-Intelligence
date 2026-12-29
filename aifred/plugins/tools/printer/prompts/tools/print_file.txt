@@ -1,0 +1,1 @@
+Print a file from the documents area on the CUPS default printer. Returns the printer and the job id.

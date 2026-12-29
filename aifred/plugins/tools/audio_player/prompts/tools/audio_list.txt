@@ -1,0 +1,1 @@
+List the configured audio sources (without 'source') or the items of one source (optional 'subdir' to scope deeper). PLAYS NOTHING — discovery only; start playback with audio_play afterwards. For large sources prefer audio_search over listing everything.

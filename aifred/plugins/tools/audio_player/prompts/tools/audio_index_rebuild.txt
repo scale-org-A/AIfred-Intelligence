@@ -1,0 +1,1 @@
+Rebuild the audio index (ID3/FLAC/Vorbis tags, SQLite/FTS5) for one or all local_folder sources. Incremental by default (only new, changed or deleted files, by mtime); force=true re-reads every file's tags — after mass tag edits or when the index seems stale. May take minutes for large NAS mounts.

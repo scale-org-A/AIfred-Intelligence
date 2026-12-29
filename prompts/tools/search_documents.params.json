@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "query": {
+      "type": "string",
+      "description": "Search query — what are you looking for?"
+    },
+    "n_results": {
+      "type": "integer",
+      "description": "Page size — number of hits per page (default: 5)",
+      "default": 5
+    },
+    "folder": {
+      "type": "string",
+      "description": "Folder to restrict the search to. Includes all nested sub-folders automatically — pass 'reports' to search everything under reports/, 'reports/2026' to narrow to one sub-folder. Omit to search all documents.{SEPARATE_CORPORA}"
+    },
+    "page": {
+      "type": "integer",
+      "description": "1-based page number. page=1 (default) returns the best hits, page=2 the next batch deeper into the ranking, etc. Use the SAME query; fetch a next page only when the response contains a next_page_hint.",
+      "default": 1
+    }
+  },
+  "required": [
+    "query"
+  ]
+}

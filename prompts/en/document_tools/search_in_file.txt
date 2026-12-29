@@ -1,0 +1,1 @@
+- search_in_file → Find lines containing a text in a file (for large files search first, then read or change)

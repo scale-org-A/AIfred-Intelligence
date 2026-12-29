@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "image_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "image_url(s) of camera pictures EXACTLY as returned by vigilantia_capture or vigilantia_query_events \u2014 must start with '/_upload/'. Multiple = temporal sequence. A single string is also accepted. A film (.mp4: `film_url` of vigilantia_capture, `film_urls` of vigilantia_query_events) goes in ALONE."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "Question or instruction for the VLM. If omitted, the image is described and analyzed in general."
+    },
+    "source_id": {
+      "type": "string",
+      "description": "Source of the image (from the capture result) \u2014 applies the per-camera briefing. Optional."
+    }
+  },
+  "required": [
+    "image_urls"
+  ]
+}

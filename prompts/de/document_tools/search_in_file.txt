@@ -1,0 +1,1 @@
+- search_in_file → Zeilen mit einem Suchtext in einer Datei finden (bei großen Dateien erst suchen, dann lesen oder ändern)

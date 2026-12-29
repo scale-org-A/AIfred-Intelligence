@@ -1,0 +1,1 @@
+- search_documents → Search indexed documents by meaning and exact words (one specific file → read_file)

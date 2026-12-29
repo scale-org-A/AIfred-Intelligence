@@ -1,0 +1,1 @@
+Resume playback, behavior auto-selected: with 'item' (a state_key, e.g. from audio_list_unfinished) that item from its saved position (pre-roll for audiobooks); without 'item' a simple unpause if paused, otherwise the most recently unfinished audio from its saved position. Use after audio_pause or audio_stop, or to continue an audiobook.

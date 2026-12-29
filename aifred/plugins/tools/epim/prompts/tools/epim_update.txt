@@ -1,0 +1,1 @@
+Change an existing EPIM entry: move or edit an appointment, edit a contact, rename a note, change a note tab's text, edit a todo.

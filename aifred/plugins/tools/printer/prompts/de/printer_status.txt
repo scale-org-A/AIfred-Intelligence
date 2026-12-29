@@ -1,0 +1,1 @@
+DRUCKERSTATUS: Meldet printer_status ein Problem, nenne konkret, was zu tun ist (Papier nachlegen, Toner tauschen).

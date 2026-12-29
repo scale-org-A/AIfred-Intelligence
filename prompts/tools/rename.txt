@@ -1,0 +1,1 @@
+Rename a file or folder in the documents directory. What is indexed stays searchable under the new name, also inside a renamed folder (no re-indexing required).

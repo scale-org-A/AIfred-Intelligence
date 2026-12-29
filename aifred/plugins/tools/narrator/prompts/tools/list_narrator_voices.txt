@@ -1,0 +1,3 @@
+List the selectable voices of the narrator's TTS engine (or of a given engine key): the resolved engine, its default voice and all valid voice names. Voice names are engine-specific — never guess them or reuse names from another engine. ALWAYS call this before a multi-voice narrate_file (an unknown name aborts the narration), and when the user asks which voices exist or wants a specific voice.
+
+Voices prefixed with '★' are the user's own cloned voices: prefer them over the engine's built-in voices for narration and speaker roles, unless the user asks for a specific voice or a role clearly needs a different fit. Pass names INCLUDING the '★ ' prefix, exactly as listed.

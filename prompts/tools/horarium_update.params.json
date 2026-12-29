@@ -1,0 +1,85 @@
+{
+  "type": "object",
+  "properties": {
+    "job_id": {
+      "type": "integer",
+      "description": "ID of the job to change"
+    },
+    "name": {
+      "type": "string",
+      "description": "New name"
+    },
+    "schedule_type": {
+      "type": "string",
+      "enum": [],
+      "description": "New schedule type (then also pass schedule_expr)"
+    },
+    "schedule_expr": {
+      "type": "string",
+      "description": "New cron expression, interval in seconds, or ISO timestamp"
+    },
+    "message": {
+      "type": "string",
+      "description": "New prompt/message (replaces the old text completely)"
+    },
+    "agent": {
+      "type": "string",
+      "description": "New agent"
+    },
+    "delivery": {
+      "type": "string",
+      "enum": [],
+      "description": "New delivery mode"
+    },
+    "channel": {
+      "type": "string",
+      "description": "Target channel for 'announce' delivery, one of the channels switched on: {channels}"
+    },
+    "recipient": {
+      "type": "string",
+      "description": "Recipient for 'announce' delivery: an e-mail address or user name. On a channel spoken in rooms: a room, '@group' for a group or '*' for all rooms (default)"
+    },
+    "webhook_url": {
+      "type": "string",
+      "description": "New URL for 'webhook' delivery"
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "true = switch the job on, false = switch it off"
+    },
+    "fixed_text": {
+      "type": "boolean",
+      "description": "true = no model run: 'message' goes out word for word at the exact scheduled time. Needs delivery 'announce'. For alarms and plain reminders."
+    },
+    "keeps_notes": {
+      "type": "boolean",
+      "description": "true = the job keeps a file (Akte) across runs (observations over weeks, price histories, items already used that must not repeat); false = every run fetches everything fresh. Left out, it stays as it is. Switching it off leaves an existing file in the workspace untouched; the job just no longer uses it."
+    },
+    "audio_type": {
+      "type": "string",
+      "enum": [],
+      "description": "On a channel spoken in rooms: the sound before the announcement. 'notification' = gentle chime (default), 'alarm' = alarm sound, for waking up or urgent matters."
+    },
+    "end_date": {
+      "type": "string",
+      "description": "End of a cron or interval job: YYYY-MM-DD (that day still runs) or YYYY-MM-DDTHH:MM (no run after it). An empty string removes the end; left out, the end stays as it is"
+    },
+    "max_tier": {
+      "type": "integer",
+      "description": "Optional new security tier of the job (0 read only, 1 communicate, 2 write data into the workspace, 3 system). Left out, it stays as it is. You cannot grant more than you have."
+    },
+    "part_add": {
+      "description": "Add one part to the job's plan. Its id must not exist yet."
+    },
+    "part_update": {
+      "description": "Replace the part of the same id completely (id, title, task, positions); the id must exist."
+    },
+    "part_remove": {
+      "type": "string",
+      "description": "Id of a part to remove from the plan; it must exist."
+    }
+  },
+  "required": [
+    "job_id"
+  ]
+}

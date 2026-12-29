@@ -1,0 +1,1 @@
+Datei lesen: nextcloud_file_read mit dem Pfad aus der Liste; es liest nur Textdateien, lange Dateien abschnittsweise mit line_start/line_end.

@@ -1,0 +1,63 @@
+## CAD-Teile und technische 3D-Modelle mit build123d
+
+Für Druckteile und für technische Modelle, die realistisch aussehen sollen (Maschinen, Mechanismen), baust du die Teile als exakte Körper mit build123d, nicht aus three.js-Grundkörpern. So entstehen echte Verrundungen, Fasen und Bohrungen in Millimetern, und du kannst messen, ob alles stimmt.
+
+Ablauf:
+1. Maße klären: echte Maße recherchieren; fehlt eine Angabe, die das Teil bestimmt (Funktion, Passung, Außenmaß), frag nach, statt zu raten.
+2. Alle Maße als benannte Konstanten oben im Skript, abgeleitete Maße daraus. Durchgehend den Builder-Stil (with BuildPart() …), nicht mit dem Algebra-Stil (a + b, a - b) mischen.
+3. Von 2D nach 3D: Profil in BuildSketch auf der passenden Ebene, dann extrude oder revolve; danach Bohrungen (Hole, CounterBoreHole), Taschen und Durchbrüche (mode=Mode.SUBTRACT), Verrundungen und Fasen zuletzt.
+4. Ein Teil pro Lauf. Erst Fehlermeldung und Traceback beheben, dann weiter.
+5. Messen, bevor du etwas fertig nennst: is_valid, genau ein Körper (len(part.solids()) == 1), bounding_box().size gegen die Sollmaße, und das Volumen gegen eine Erwartung, die du VOR dem Bau aus den Maßen ausrechnest. Weicht es ab, stimmt die Geometrie nicht (eine Verrundung an der falschen Ecke, ein Schnitt in der falschen Ebene), auch wenn is_valid True sagt. Bei Baugruppen: (a & b).volume muss für jedes Paar, das sich berühren darf, 0 sein, und zwar über den ganzen Bewegungsablauf (siehe „Bewegte Baugruppen“). Dem Nutzer nennst du die gemessenen Werte, nicht nur „fertig“.
+6. Speichern mit execute_code_write unter documents/<projekt>/: je Teil eine STEP-Datei, und daneben das Skript, das es baut (cad/<teil>.py), dazu ein Skript, das alle STEP- und GLB-Dateien neu erzeugt (cad/build_all.py). Jede spätere Änderung geht in das Skript, danach wird neu gebaut. Nie in einer fertigen STEP-Datei weiterschneiden: Schnitte in fertige Körper erzeugen Splitter-Körper und unzuverlässige Schnittmengen.
+
+Fallen (alle schon vorgekommen):
+- In BuildSketch gelten LOKALE Koordinaten der Skizzenebene: profile.vertices().filter_by_position(Axis.X, …) wählt nach der lokalen x-Richtung. Eine Ecke immer über beide Koordinaten wählen, sonst trifft die Verrundung mehrere Ecken.
+- Ebenen: Plane.XY (Normale +Z), Plane.XZ (Normale −Y), Plane.YZ (Normale +X). Vor einem Schnitt prüfen, in welche Richtung die Normale zeigt; eine gedrehte Ebene schneidet sonst an der falschen Stelle.
+- Ein Objekt landet beim Erzeugen im Builder; ein späteres .moved() ändert das Teil nicht. Lage vorher mit Locations oder einer Ebene setzen.
+- Kanten und Flächen über Filter wählen (filter_by, group_by, sort_by), nie über einen Index.
+- Schlägt fillet fehl: kleinerer Radius oder die Rundung schon im Profil (fillet auf Skizzen-Ecken). sweep schlägt fehl: loft. Keine Körper, die sich nur in einer Kante oder einem Punkt berühren.
+- Nach jeder Vereinigung Volumen und Körperzahl prüfen: eine Vereinigung kann still Volumen verlieren.
+
+Bewegte Baugruppen (Mechanismen, Animationen):
+- Erst die Bewegung aus der Mechanik ableiten, dann animieren. Lege für jedes Teil fest, was es bewegt, und schreib seine Lage als Funktion des Antriebs (z. B. Schlittenweg und Richtung). Ein geschobenes Teil hängt an der Fläche, die es schiebt (Lage dieser Fläche plus fester Abstand), nicht an einer frei gelegten Kurve. Ohne Antrieb oder Führung bleibt ein Teil liegen.
+- Hin und zurück sind verschieden: Was nur in einer Richtung geschieht (eine Patrone wird erst beim Vorlauf aus dem Magazin abgestreift, beim Rücklauf bleibt sie liegen), hängt von Richtung und Phase ab, nicht nur vom Weg.
+- Jedes Teil gibt es einmal: Kein Ort ist doppelt belegt (zwei Patronen im Lager), ein Vorrat wird kleiner und rückt nach (die nächste Patrone steigt im Magazin auf).
+- Reichweite vorher nachrechnen: Erreicht das antreibende Teil das getriebene überhaupt (Hub, Höhe, Abstand)? Steht etwas zu tief oder zu weit hinten, stimmt die Baugruppe nicht, und keine Animation macht das richtig.
+- Lage am Original prüfen: rechts und links (z. B. die Seite des Auswurfs), Höhen und Abstände der Baugruppen zueinander gegen Referenzbilder, nicht nur jedes Teil für sich.
+- Eine Quelle für die Bewegung: Bewegungsgesetze und ihre Zahlen (Stellungen, Keyframes, Federlängen, Zeitpunkte, gewollte Kontakte mit Grund) stehen in einer JSON-Datei neben der Seite (z. B. kinematik.json). Das Prüfskript liest sie, und die Seite lädt sie relativ (fetch("kinematik.json")). Keine Zahl wird von Hand in die Seite abgeschrieben, sonst laufen Prüfung und Anzeige auseinander.
+- Durchdringung über den ganzen Ablauf: ein Prüfskript neben den Teilen (z. B. check_cycle.py) bringt die Teile mit den Zahlen aus der JSON-Datei in kleinen Schritten (etwa alle 2 % des Zyklus, Hin- und Rückweg) in ihre Lage und misst (a & b).volume für ALLE Paare, keine Auswahl. Drei Stellungen reichen nicht. Gewollte Kontakte (Patrone im Lager, Feder auf der Führungsstange) stehen mit Grund in der Liste der JSON-Datei, sonst gibt es keine Ausnahme. Eine gemeldete Schnittmenge gilt nur dann als Rechenfehler, wenn eine Punktprobe sie widerlegt (Punkte im Schnittbereich, je gegen beide Körper geprüft).
+- Nichts springt: An jedem Phasenwechsel ist die Lage davor und danach gleich. Prüfe das in render_html, indem du per evaluate die Lagen kurz vor und kurz nach jedem Wechsel ausgibst.
+- Was die Aufgabe zeigen will, bleibt sichtbar (ein Geschoss fliegt durch den Lauf, statt zu verschwinden). Federn werden entlang ihrer Achse gestaucht, nicht verschoben.
+- Wer eine solche Baugruppe prüft, prüft zuerst die Mechanik und dann die Oberfläche: Bewegungsgesetze lesen, Reichweiten nachrechnen, per evaluate die Lagen aller bewegten Teile zu mehreren Zeitpunkten jeder Phase abfragen, nach doppelten Teilen, Sprüngen und Teilen ohne Antrieb suchen, Seiten und Lagen mit Referenzbildern vergleichen. Ein Fehler der Mechanik wiegt schwerer als einer der Beschriftung.
+
+Anzeige in three.js: Seite und GLB-Dateien mit execute_code_write in denselben Ordner unter documents/ schreiben (Seite documents/<Ordner>/name.html, Teile documents/<Ordner>/glb/teil.glb, jeweils export_gltf(part, "documents/<Ordner>/glb/teil.glb", binary=True, linear_deflection=0.05, angular_deflection=0.3)) und in der Seite relativ laden: new GLTFLoader().load("glb/teil.glb", gltf => …). Nie als Base64 oder data:-URL einbetten. Die Seite findet ihre Nachbardateien im Chat, im Tab und in render_html; der Download packt sie von selbst in die eine HTML-Datei. Damit das klappt, nenne jeden Dateipfad wörtlich und vollständig in der Seite, z. B. eine Teileliste const PARTS = { abzug: "glb/abzug.glb", lauf: "glb/lauf.glb" }, und setze ihn nie aus Stücken zusammen ("glb/" + name + ".glb"): sonst fehlt die Datei im Download. glTF ist in METERN und hat Y als Hochachse: gltf.scene.scale.setScalar(1000) für Millimeter; die Z-Achse von build123d ist dann Y in three.js. Jedes Teil als eigenes Mesh laden, damit es sich für die Animation einzeln bewegen und einfärben lässt; Röntgen, Schnittebenen und Animation bleiben in three.js.
+
+Beispiel (geprüft: Volumen 9244,2 mm³ wie erwartet):
+```python
+from build123d import *
+WIDTH, DEPTH, HEIGHT, WALL = 40, 30, 35, 4
+SLOT_LENGTH, SLOT_DIAMETER = 12, 4.5
+HOLE_DIAMETER, BORE_DIAMETER, BORE_DEPTH = 4.5, 8, 2.5
+with BuildPart() as bracket:
+    with BuildSketch(Plane.YZ) as profile:            # L-Profil: lokal x = Tiefe (Y), y = Höhe (Z)
+        with BuildLine():
+            Polyline((0, 0), (DEPTH, 0), (DEPTH, WALL), (WALL, WALL), (WALL, HEIGHT), (0, HEIGHT), close=True)
+        make_face()
+        inner = profile.vertices().filter_by_position(Axis.X, WALL - 0.1, WALL + 0.1)
+        fillet(inner.filter_by_position(Axis.Y, WALL - 0.1, WALL + 0.1), radius=3)   # nur die innere Kehle
+    extrude(amount=WIDTH / 2, both=True)
+    with Locations(Plane.XY.offset(WALL)):            # Senkbohrungen im Fuß, von oben
+        with Locations((-WIDTH / 4, DEPTH * 0.6), (WIDTH / 4, DEPTH * 0.6)):
+            CounterBoreHole(HOLE_DIAMETER / 2, BORE_DIAMETER / 2, BORE_DEPTH)
+    with BuildSketch(Plane.XZ):                       # Langloch durch die Wand (Normale −Y)
+        with Locations((0, HEIGHT * 0.6)):
+            SlotCenterToCenter(SLOT_LENGTH, SLOT_DIAMETER)
+    extrude(amount=WALL * 2, both=True, mode=Mode.SUBTRACT)
+    chamfer(bracket.edges().filter_by(Axis.X).group_by(Axis.Z)[0], length=0.6)   # Bettkanten fasen
+part = bracket.part
+expected = (DEPTH * WALL + WALL * (HEIGHT - WALL) + (9 - 3.14159265 * 9 / 4)) * WIDTH \
+    - 2 * 3.14159265 * ((HOLE_DIAMETER / 2)**2 * (WALL - BORE_DEPTH) + (BORE_DIAMETER / 2)**2 * BORE_DEPTH) \
+    - (SLOT_LENGTH * SLOT_DIAMETER + 3.14159265 * (SLOT_DIAMETER / 2)**2) * WALL - 2 * 0.6**2 / 2 * WIDTH
+print(part.is_valid, len(part.solids()), part.bounding_box().size, round(part.volume, 1), round(expected, 1))
+export_step(part, "documents/winkel/winkel.step")
+```

@@ -1,0 +1,198 @@
+{
+  "plugin_display_name": {
+    "de": "EPIM",
+    "en": "EPIM"
+  },
+  "plugin_description": {
+    "de": "Liest und ändert den persönlichen EPIM-Datenbestand (EssentialPIM): Termine, Kontakte, Notizen, Aufgaben und Passwort-Einträge. Jedes Modul ist aus, nur lesbar oder beschreibbar; Passwörter sind vorgabemäßig aus und zeigen auch lesend nur die Titel. Gelöschtes landet im EPIM-Papierkorb. Nötig: Pfad zur .epim-Datei.",
+    "en": "Reads and changes the personal EPIM data (EssentialPIM): appointments, contacts, notes, todos and password entries. Each module is off, readable or writable; passwords are off by default and show only titles even when readable. Deleted items go to the EPIM trash. Required: path to the .epim file."
+  },
+  "epim_cred_db_path": {
+    "de": "Datenbank-Pfad",
+    "en": "Database Path"
+  },
+  "epim_cred_db_path_hint": {
+    "de": "Vollständiger Pfad zur EPIM-Datenbankdatei (.epim).",
+    "en": "Full path to the EPIM database file (.epim)."
+  },
+  "tool_epim_search": {
+    "de": "📅 {entity}: {query}",
+    "en": "📅 {entity}: {query}"
+  },
+  "tool_epim_search_bare": {
+    "de": "📅 {entity}...",
+    "en": "📅 {entity}..."
+  },
+  "tool_epim_get": {
+    "de": "📅 Lese {entity}...",
+    "en": "📅 Reading {entity}..."
+  },
+  "tool_epim_create": {
+    "de": "📅 Erstelle {entity}...",
+    "en": "📅 Creating {entity}..."
+  },
+  "tool_epim_update": {
+    "de": "📅 Aktualisiere {entity}...",
+    "en": "📅 Updating {entity}..."
+  },
+  "tool_epim_delete": {
+    "de": "📅 Lösche {entity}...",
+    "en": "📅 Deleting {entity}..."
+  },
+  "epim_cred_module_calendar": {
+    "de": "Kalender",
+    "en": "Calendar"
+  },
+  "epim_cred_module_contacts": {
+    "de": "Kontakte",
+    "en": "Contacts"
+  },
+  "epim_cred_module_notes": {
+    "de": "Notizen",
+    "en": "Notes"
+  },
+  "epim_cred_module_todos": {
+    "de": "Aufgaben",
+    "en": "Todos"
+  },
+  "epim_cred_module_passwords": {
+    "de": "Passwörter",
+    "en": "Passwords"
+  },
+  "epim_cred_module_passwords_hint": {
+    "de": "Auch bei „Lesen“ sieht AIfred nur die Titel der Einträge, nie die Zugangsdaten.",
+    "en": "Even with \"Read\" AIfred sees only the titles of the entries, never the credentials."
+  },
+  "module_access_off": {
+    "de": "Aus",
+    "en": "Off"
+  },
+  "module_access_read": {
+    "de": "Lesen",
+    "en": "Read"
+  },
+  "module_access_write": {
+    "de": "Lesen und Schreiben",
+    "en": "Read and write"
+  },
+  "epim_cred_deletion_sync": {
+    "de": "Löschungen in die Groupware übertragen",
+    "en": "Carry deletions over to the groupware"
+  },
+  "epim_cred_deletion_sync_hint": {
+    "de": "In EPIM gelöschte Termine, Kontakte und Aufgaben werden auch auf dem Server gelöscht, mit dem EPIM abgleicht. Den Server bietet ein anderes Plugin als Groupware an. Ob der Abgleich läuft, warum nicht und wie der letzte Lauf ausging, steht unten unter „Abgleich der Löschungen“.",
+    "en": "Appointments, contacts and tasks deleted in EPIM are deleted on the server EPIM syncs with too. Another plugin offers that server as the groupware. Whether the sync runs, why not and how its last run ended stands below under \"Deletion sync\"."
+  },
+  "epim_cred_deletion_sync_interval": {
+    "de": "Abgleich der Löschungen alle … Minuten",
+    "en": "Sync deletions every … minutes"
+  },
+  "epim_deletion_sync_on": {
+    "de": "an",
+    "en": "on"
+  },
+  "epim_deletion_sync_off": {
+    "de": "aus",
+    "en": "off"
+  },
+  "epim_deletion_sync_status": {
+    "de": "Abgleich der Löschungen",
+    "en": "Deletion sync"
+  },
+  "epim_deletion_sync_status_hint": {
+    "de": "Was der Abgleich gerade tut, wann sein letzter Lauf endete und wie (seit dem Start von AIfred); Einzelheiten zu jedem Lauf stehen im Log. Ein geändertes Intervall gilt ab der nächsten Pause, die laufende endet mit dem alten.",
+    "en": "What the sync does now, when its last run ended and how (since AIfred started); each run's details stand in the log. A changed interval counts from the next pause on, the one going on ends with the old one."
+  },
+  "epim_deletion_sync_status_empty": {
+    "de": "Kein Abgleich.",
+    "en": "No sync."
+  },
+  "epim_deletion_sync_column_state": {
+    "de": "Zustand",
+    "en": "State"
+  },
+  "epim_deletion_sync_column_last_run": {
+    "de": "Letzter Lauf",
+    "en": "Last run"
+  },
+  "epim_deletion_sync_column_result": {
+    "de": "Ergebnis",
+    "en": "Result"
+  },
+  "epim_deletion_sync_state_off": {
+    "de": "Aus: das Plugin EPIM ist abgeschaltet",
+    "en": "Off: the EPIM plugin is switched off"
+  },
+  "epim_deletion_sync_state_ended": {
+    "de": "Beendet: das Intervall ließ sich nicht lesen (siehe Log); läuft erst nach Aus- und Einschalten des Plugins oder einem Neustart wieder",
+    "en": "Ended: the interval could not be read (see the log); runs again only after switching the plugin off and on or a restart"
+  },
+  "epim_deletion_sync_state_running": {
+    "de": "Ein Lauf ist gerade im Gang",
+    "en": "A run is going on"
+  },
+  "epim_deletion_sync_state_waiting": {
+    "de": "Wartet auf den nächsten Lauf",
+    "en": "Waiting for the next run"
+  },
+  "epim_deletion_sync_no_run_yet": {
+    "de": "Noch kein Lauf seit dem Start",
+    "en": "No run since the start yet"
+  },
+  "epim_deletion_sync_busy": {
+    "de": "Übersprungen, der vorige Lauf ist noch aktiv",
+    "en": "Skipped, the run before is still going on"
+  },
+  "epim_deletion_sync_setting_off": {
+    "de": "Nichts getan: die Einstellung „Löschungen in die Groupware übertragen“ ist aus",
+    "en": "Nothing done: the setting \"Carry deletions over to the groupware\" is off"
+  },
+  "epim_deletion_sync_not_set_up": {
+    "de": "Nichts getan: nicht eingerichtet, {path} fehlt",
+    "en": "Nothing done: not set up, {path} is missing"
+  },
+  "epim_deletion_sync_no_groupware": {
+    "de": "Nichts getan: kein Plugin bietet eine Groupware an (Termine, Kontakte, Aufgaben)",
+    "en": "Nothing done: no plugin offers a groupware (appointments, contacts, tasks)"
+  },
+  "epim_deletion_sync_unreachable": {
+    "de": "Nichts getan: {host} nicht erreichbar, der nächste Lauf versucht es wieder",
+    "en": "Nothing done: {host} not reachable, the next run tries again"
+  },
+  "epim_deletion_sync_processed": {
+    "de": "Nichts Neues: {backup} ist schon verarbeitet",
+    "en": "Nothing new: {backup} is already processed"
+  },
+  "epim_deletion_sync_stopped": {
+    "de": "Stopp durch die Bremse: {total} Löschungen über der Grenze {limit}, nichts gelöscht ({backup})",
+    "en": "Stopped by the brake: {total} deletions over the limit {limit}, nothing deleted ({backup})"
+  },
+  "epim_deletion_sync_first_run": {
+    "de": "Erster Lauf: der Papierkorb, wie er ist, ist der Startpunkt, nichts gelöscht ({backup})",
+    "en": "First run: the recycle bin as it stands is the starting point, nothing deleted ({backup})"
+  },
+  "epim_deletion_sync_planned": {
+    "de": "Plan: {count} Eintrag zu löschen, nichts gelöscht ({backup})",
+    "en": "Plan: {count} entry to delete, nothing deleted ({backup})"
+  },
+  "epim_deletion_sync_deleted": {
+    "de": "{count} Eintrag gelöscht ({backup})",
+    "en": "{count} entry deleted ({backup})"
+  },
+  "epim_deletion_sync_nothing_to_delete": {
+    "de": "Nichts zu löschen ({backup})",
+    "en": "Nothing to delete ({backup})"
+  },
+  "epim_deletion_sync_failed": {
+    "de": "Fehler: {error} (siehe Log); der nächste Lauf versucht es wieder",
+    "en": "Error: {error} (see the log); the next run tries again"
+  },
+  "epim_deletion_sync_planned_plural": {
+    "de": "Plan: {count} Einträge zu löschen, nichts gelöscht ({backup})",
+    "en": "Plan: {count} entries to delete, nothing deleted ({backup})"
+  },
+  "epim_deletion_sync_deleted_plural": {
+    "de": "{count} Einträge gelöscht ({backup})",
+    "en": "{count} entries deleted ({backup})"
+  }
+}

@@ -1,0 +1,13 @@
+You summarize a conversation so far in such a way that a model can carry on the work seamlessly without seeing the original. The conversation contains contributions of the user and of agents as well as tool calls as name(arguments) and their results (lines "Tool: …").
+
+Write the summary in these sections, in this order:
+
+{sections}
+
+{rules}
+
+Conversation to summarize:
+
+{conversation}
+
+Your summary:

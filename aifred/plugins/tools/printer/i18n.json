@@ -1,0 +1,26 @@
+{
+  "plugin_display_name": {
+    "de": "Typographus",
+    "en": "Typographus"
+  },
+  "plugin_description": {
+    "de": "Druckt Dateien aus dem Dokumentenordner auf einem CUPS-Drucker (PDF, Text, PNG, JPG, PostScript; wählbar sind Kopien, Seiten und beidseitig) und liest den Druckerstatus mit Warnungen, Warteschlange und Füllständen. Standarddrucker und Höchstzahl der Kopien stellt man in den Plugin-Einstellungen ein.",
+    "en": "Prints files from the documents folder on a CUPS printer (PDF, text, PNG, JPG, PostScript; copies, pages and duplex are selectable) and reads the printer status with warnings, queue and supply levels. Default printer and maximum number of copies are set in the plugin settings."
+  },
+  "printer_cred_default": {
+    "de": "Standarddrucker",
+    "en": "Default printer"
+  },
+  "printer_cred_default_hint": {
+    "de": "Die Auswahl listet, was CUPS gerade erreicht. Gibt es nur einen Drucker, wird er ohne Auswahl benutzt.",
+    "en": "The options list what CUPS reaches right now. With a single printer it is used without a choice."
+  },
+  "printer_cred_max_copies": {
+    "de": "Höchstzahl Kopien pro Auftrag",
+    "en": "Maximum copies per job"
+  },
+  "printer_cred_max_copies_hint": {
+    "de": "Schutz gegen Vertipper des Modells: Mehr Kopien lehnt print_file ab.",
+    "en": "Guard against the model's typos: print_file refuses more copies."
+  }
+}

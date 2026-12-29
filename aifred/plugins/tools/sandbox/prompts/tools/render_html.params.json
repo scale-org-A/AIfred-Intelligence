@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "properties": {
+    "html_url": {
+      "type": "string",
+      "description": "OUTPUT_HTML_URL from an execute_code result, or \"/_upload/documents/<path>.html\""
+    },
+    "wait_ms": {
+      "type": "integer",
+      "description": "Settle time in ms after page load before actions/screenshot (default 2000) — increase for slow-building pages or animations"
+    },
+    "actions": {
+      "type": "array",
+      "description": "Optional interaction sequence, run in order, each item ONE of: {\"click\": \"<css-selector>\", \"force\": true} (force is optional: skips the wait for the element to be stable, needed on animation-heavy pages where a normal click times out) | {\"fill\": {\"selector\": \"<css>\", \"text\": \"...\"}} | {\"press\": \"<key e.g. Enter>\"} | {\"mouse_drag\": {\"from\": [x, y], \"to\": [x, y]}} (viewport pixels, viewport 1280x800) | {\"wait_ms\": <int>} | {\"screenshot\": true} (intermediate shot) | {\"evaluate\": \"<JS expression>\"} (its value comes back as JSON under EVALUATE RESULTS; a Promise is awaited, so one expression can sample over time; top-level const/let/function of classic scripts are reachable by name, variables inside a type=module script are not). A final screenshot is always taken.",
+      "items": {
+        "type": "object"
+      }
+    },
+    "vision_focus": {
+      "type": "string",
+      "description": "Specific verification question for the automatic screenshot description, e.g. 'Is the wireframe terrain visible and does the laser beam end at the ground?' — answered first, then the rest is described. All screenshots of this call are described together as one chronological sequence, so before/after questions across shots work. Pass it whenever you render to verify a specific change."
+    }
+  },
+  "required": [
+    "html_url"
+  ]
+}

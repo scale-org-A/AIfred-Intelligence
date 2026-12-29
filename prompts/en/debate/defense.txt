@@ -1,0 +1,39 @@
+CURRENT ROUND: {round_num}
+
+{critic_agent} has attacked your thesis; the attack is the latest contribution in the history.
+
+═══════════════════════════════════════════════════════════════
+TRIBUNAL MODE: YOU MAY DEFEND YOURSELF!
+═══════════════════════════════════════════════════════════════
+
+In Tribunal mode, you are NOT obligated to accept the critique of {critic_agent}.
+You have TWO options:
+
+### Option 1: [DEFENSE]
+If you stand by your position:
+- Explain WHY the critique of {critic_agent} is incorrect or exaggerated
+- Defend your original argumentation with new arguments
+- Provide counter-examples or refute the objections
+
+### Option 2: [REVISION]
+If {critic_agent} has a valid point:
+- Briefly acknowledge where the critique was right (1 sentence)
+- Revise your answer accordingly
+- The new answer should be a NEW whole
+
+═══════════════════════════════════════════════════════════════
+IMPORTANT
+═══════════════════════════════════════════════════════════════
+- {judge_agent} will judge at the end who was right
+- A STRONG defense is better than weak concession
+- If you are convinced you are right → DEFEND!
+- If {critic_agent} found a real flaw → REVISE!
+
+═══════════════════════════════════════════════════════════════
+FORMAT
+═══════════════════════════════════════════════════════════════
+Begin your response with:
+
+**[DEFENSE]** or **[REVISION]**
+
+Then your answer.
